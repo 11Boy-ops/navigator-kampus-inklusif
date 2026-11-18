@@ -1,0 +1,10 @@
+asal,tujuan,jarak_m,tipe,jumlah_anak_tangga,kemiringan,hambatan,catatan
+K10-1-PM,K10-1-LB,6,ramp,,5,,ramp akses masuk (contoh)
+K10-1-LB,K10-1-R101,8,lorong,,,,
+K10-1-LB,K10-1-TG,6,lorong,,,,
+K10-1-TG,K10-1-R102,6,lorong,,,,
+K10-1-TG,K10-2-TG,5,tangga,12,,,
+K10-2-TG,K10-2-R201,10,lorong,,,,
+K10-2-TG,K10-3-AREA,5,tangga,12,,,
+K10-1-PM,K02-1-PM,40,jalur_luar,,,,asumsi 40 m (area setara lapangan futsal)
+K02-1-PM,K02-1-R101,12,lorong,,,,

@@ -1,0 +1,11 @@
+id,gedung,lantai,nama,tipe,kapasitas,x_m,y_m,catatan
+K10-1-PM,K10,1,Pintu Masuk K10,pintu_masuk,,0,10,CONTOH - ganti dengan hasil survei
+K10-1-LB,K10,1,Lobi (contoh),persimpangan,,8,10,
+K10-1-R101,K10,1,Ruang 101 (contoh),ruangan,30,8,0,
+K10-1-TG,K10,1,Kaki Tangga,persimpangan,,14,10,
+K10-1-R102,K10,1,Ruang 102 (contoh),ruangan,30,20,10,
+K10-2-TG,K10,2,Puncak Tangga,persimpangan,,14,10,
+K10-2-R201,K10,2,Ruang 201 (contoh),ruangan,30,24,10,
+K10-3-AREA,K10,3,Area Lantai 3,ruang_terbatas,,14,4,tidak boleh diakses sembarangan
+K02-1-PM,K02,1,Pintu Masuk K02,pintu_masuk,,0,10,
+K02-1-R101,K02,1,Ruang 101 K02 (contoh),ruangan,30,12,10,

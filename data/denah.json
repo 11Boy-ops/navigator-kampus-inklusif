@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "versi": 1,
+    "satuan_jarak": "meter",
+    "arah_sisi": "dua arah"
+  },
+  "gedung": [
+    {
+      "kode": "K10",
+      "nama": "Gedung K10",
+      "lantai": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "kode": "K02",
+      "nama": "Gedung K02",
+      "lantai": [
+        1,
+        2
+      ]
+    }
+  ],
+  "simpul": [
+    {
+      "id": "K10-1-PM",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Pintu Masuk K10",
+      "tipe": "pintu_masuk",
+      "x": 0.0,
+      "y": 10.0,
+      "catatan": "CONTOH - ganti dengan hasil survei"
+    },
+    {
+      "id": "K10-1-LB",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Lobi (contoh)",
+      "tipe": "persimpangan",
+      "x": 8.0,
+      "y": 10.0
+    },
+    {
+      "id": "K10-1-R101",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Ruang 101 (contoh)",
+      "tipe": "ruangan",
+      "x": 8.0,
+      "y": 0.0,
+      "kapasitas": 30
+    },
+    {
+      "id": "K10-1-TG",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Kaki Tangga",
+      "tipe": "persimpangan",
+      "x": 14.0,
+      "y": 10.0
+    },
+    {
+      "id": "K10-1-R102",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Ruang 102 (contoh)",
+      "tipe": "ruangan",
+      "x": 20.0,
+      "y": 10.0,
+      "kapasitas": 30
+    },
+    {
+      "id": "K10-2-TG",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "Puncak Tangga",
+      "tipe": "persimpangan",
+      "x": 14.0,
+      "y": 10.0
+    },
+    {
+      "id": "K10-2-R201",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "Ruang 201 (contoh)",
+      "tipe": "ruangan",
+      "x": 24.0,
+      "y": 10.0,
+      "kapasitas": 30
+    },
+    {
+      "id": "K10-3-AREA",
+      "gedung": "K10",
+      "lantai": 3,
+      "nama": "Area Lantai 3",
+      "tipe": "ruang_terbatas",
+      "x": 14.0,
+      "y": 4.0,
+      "catatan": "tidak boleh diakses sembarangan"
+    },
+    {
+      "id": "K02-1-PM",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Pintu Masuk K02",
+      "tipe": "pintu_masuk",
+      "x": 0.0,
+      "y": 10.0
+    },
+    {
+      "id": "K02-1-R101",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Ruang 101 K02 (contoh)",
+      "tipe": "ruangan",
+      "x": 12.0,
+      "y": 10.0,
+      "kapasitas": 30
+    }
+  ],
+  "sisi": [
+    {
+      "asal": "K10-1-PM",
+      "tujuan": "K10-1-LB",
+      "jarak_m": 6.0,
+      "tipe": "ramp",
+      "kondisi": "baik",
+      "kemiringan": 5.0,
+      "catatan": "ramp akses masuk (contoh)"
+    },
+    {
+      "asal": "K10-1-LB",
+      "tujuan": "K10-1-R101",
+      "jarak_m": 8.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-1-LB",
+      "tujuan": "K10-1-TG",
+      "jarak_m": 6.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-1-TG",
+      "tujuan": "K10-1-R102",
+      "jarak_m": 6.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-1-TG",
+      "tujuan": "K10-2-TG",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "jumlah_anak_tangga": 12
+    },
+    {
+      "asal": "K10-2-TG",
+      "tujuan": "K10-2-R201",
+      "jarak_m": 10.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-TG",
+      "tujuan": "K10-3-AREA",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "jumlah_anak_tangga": 12
+    },
+    {
+      "asal": "K10-1-PM",
+      "tujuan": "K02-1-PM",
+      "jarak_m": 40.0,
+      "tipe": "jalur_luar",
+      "kondisi": "baik",
+      "catatan": "asumsi 40 m (area setara lapangan futsal)"
+    },
+    {
+      "asal": "K02-1-PM",
+      "tujuan": "K02-1-R101",
+      "jarak_m": 12.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    }
+  ]
+}
