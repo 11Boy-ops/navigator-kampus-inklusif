@@ -20,6 +20,8 @@ KECEPATAN_JALAN = 1.2
 class Sisi(ABC):
     """Kelas induk abstrak untuk penghubung dua simpul. Sisi bersifat dua arah."""
 
+    KATA_KERJA = "Berjalan lewat sisi"      # dipakai oleh petunjuk(); diganti tiap turunan
+
     def __init__(self, asal, tujuan, jarak_m: float):
         if jarak_m is None or jarak_m <= 0:
             raise ValueError("Jarak sisi harus lebih dari 0 meter.")
@@ -75,6 +77,10 @@ class Sisi(ABC):
             return self.__asal
         raise ValueError(f"{simpul.id} bukan ujung sisi ini.")
 
+    def petunjuk(self, dari, ke) -> str:
+        """Kalimat petunjuk untuk melewati sisi ini dari simpul 'dari' ke simpul 'ke'."""
+        return f"{self.KATA_KERJA} dari {dari.nama} ke {ke.nama} ({self.jarak_m:.0f} m)"
+
     # ---- method abstrak: perilaku berbeda di tiap kelas turunan ----
     @abstractmethod
     def ramah_kursi_roda(self) -> bool:
@@ -117,6 +123,8 @@ class Sisi(ABC):
 class Lorong(Sisi):
     """Lorong datar di dalam gedung."""
 
+    KATA_KERJA = "Berjalan lewat lorong"
+
     def ramah_kursi_roda(self) -> bool:
         return True
 
@@ -145,6 +153,12 @@ class Tangga(Sisi):
     def waktu_tempuh(self, hujan: bool = False) -> float:
         return self.jarak_m / (KECEPATAN_JALAN * self.FAKTOR_KECEPATAN)
 
+    def petunjuk(self, dari, ke) -> str:
+        """Method overriding: petunjuk tangga menyebut arah (naik/turun) dan jumlah anak tangga."""
+        arah = "Naik" if ke.lantai > dari.lantai else "Turun"
+        anak = f", {self.jumlah_anak_tangga} anak tangga" if self.jumlah_anak_tangga else ""
+        return f"{arah} tangga dari {dari.nama} (lantai {dari.lantai}) ke {ke.nama} (lantai {ke.lantai}){anak}"
+
     @classmethod
     def _dari_data(cls, data: dict, asal, tujuan) -> "Tangga":
         return cls(asal, tujuan, cls._jarak(data), int(data.get("jumlah_anak_tangga") or 0))
@@ -154,6 +168,7 @@ class Ramp(Sisi):
     """Ramp: ramah kursi roda, sedikit lebih lambat dari lorong."""
 
     FAKTOR_KECEPATAN = 0.8      # ASUMSI
+    KATA_KERJA = "Lewati ramp"
 
     def __init__(self, asal, tujuan, jarak_m, kemiringan: float = 0.0):
         super().__init__(asal, tujuan, jarak_m)
@@ -178,6 +193,7 @@ class JalurLuar(Sisi):
     """Jalur di luar gedung (mis. K10 ke K02). Waktu tempuh terpengaruh hujan."""
 
     PENALTI_HUJAN = 1.3         # ASUMSI: jalan 30% lebih lambat saat hujan
+    KATA_KERJA = "Berjalan lewat jalur luar"
 
     def ramah_kursi_roda(self) -> bool:
         return True

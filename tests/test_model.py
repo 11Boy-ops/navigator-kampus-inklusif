@@ -8,7 +8,7 @@ from pathlib import Path
 from navigator import (AreaTerbuka, GrafDenah, JalurLuar, Lorong, PemuatDenah, Persimpangan,
                        PintuMasuk, Ramp, Ruangan, RuangTerbatas, Simpul, Sisi, Tangga)
 
-DENAH = Path(__file__).resolve().parent.parent / "data" / "denah.json"
+DENAH = Path(__file__).resolve().parent / "data_uji" / "denah_contoh.json"
 
 
 def ruang(id="R1", **kw):
