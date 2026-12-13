@@ -10,7 +10,13 @@ echo.
 echo === 2. Demo membaca denah ===
 python demo_model.py
 echo.
-echo === 3. Pemeriksa data (CSV ke JSON) ===
+echo === 3. Demo pencarian rute ===
+python demo_rute.py
+echo.
+echo === 4. Demo layanan (lapor, statistik, ekspor) ===
+python demo_layanan.py
+echo.
+echo === 5. Pemeriksa data (CSV ke JSON) ===
 python data\denah_tools.py bangun
 echo.
 pause
