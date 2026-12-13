@@ -32,11 +32,33 @@ Sisi bersifat dua arah, jadi setiap pasangan simpul cukup ditulis satu baris.
 
 Kolom `hambatan` diisi catatan singkat jika ada (pintu sempit, lantai licin, dan sebagainya).
 
-## 4. Cara mencatat koordinat dan jarak
-- Gambar sketsa denah di kertas kotak-kotak, satu lembar per gedung per lantai.
-- Koordinat `x_m` dan `y_m` adalah posisi simpul pada sketsa, dalam meter. Titik (0,0) adalah pojok kiri atas sketsa, `y` bertambah ke bawah. Setiap lantai memakai sistem koordinat sendiri.
-- Koordinat dipakai untuk menggambar peta. Jarak rute tetap diambil dari kolom `jarak_m`, bukan dihitung dari koordinat.
-- Ukur `jarak_m` dengan roll meter. Alternatif: kalibrasi langkah kaki (jalan 10 m, hitung langkah, bagi), lalu catat bahwa jarak adalah estimasi.
+## 4. Cara menentukan koordinat dan jarak
+Hasil ukur roll meter hanya memberi SATU angka: panjang sepanjang satu lintasan. Koordinat `x_m` dan `y_m` adalah DUA angka yang diperoleh dengan menjumlahkan panjang-panjang itu menurut arahnya. Lintasan ke kiri atau kanan hanya mengubah `x`, lintasan ke atas atau bawah hanya mengubah `y`.
+
+**Metode berantai (disarankan):**
+1. Gambar sketsa kasar di kertas kotak-kotak, satu lembar per gedung per lantai. Tentukan satu arah sebagai "atas" pada sketsa (misalnya arah depan gedung) dan pakai konsisten di semua lantai.
+2. Beri titik awal (biasanya pintu masuk) koordinat (0, 0).
+3. Jalan dari titik awal menyusuri tiap lorong. Ukur panjangnya, lalu hitung koordinat titik berikutnya:
+
+| Arah di sketsa | Rumus |
+|---|---|
+| ke kanan | x baru = x lama + panjang |
+| ke kiri | x baru = x lama - panjang |
+| ke bawah | y baru = y lama + panjang |
+| ke atas | y baru = y lama - panjang |
+
+4. Panjang yang sama dicatat juga sebagai `jarak_m` pada sisi yang bersangkutan.
+5. Jika ada koordinat negatif, tidak masalah (peta pada aplikasi nanti dibuat menyesuaikan posisi otomatis). Kalau ingin semuanya positif, tambahkan angka yang sama ke seluruh titik pada lantai itu.
+
+**Contoh:** pintu masuk (0, 0). Ramp ke kanan 6 m: lobi (6, 0). Dari lobi lorong ke kanan 6 m: kaki tangga (12, 0), lalu ke kanan 6 m lagi: ruang 102 (18, 0). Dari lobi lorong ke atas 8 m: ruang 101 (6, -8).
+
+**Lorong yang miring atau berbelok tidak tegak lurus:** ukur panjang jalurnya untuk `jarak_m`, lalu perkirakan selisih kanan-kiri dan atas-bawah untuk koordinat. Koordinat hanya dipakai menggambar peta, jadi cukup perkiraan. Yang harus akurat adalah `jarak_m`.
+
+**Antar lantai:** salin koordinat kaki tangga lantai 1 sebagai koordinat puncak tangga di lantai 2, lalu lanjutkan pengukuran dari sana. Dengan begitu kedua lantai selaras. Jarak sisi tangga adalah panjang tempuh tangga itu, bukan selisih koordinat.
+
+**Jika punya denah resmi bergambar:** ukur posisi titik pada gambar dengan penggaris, lalu ubah ke meter memakai skala denah.
+
+**Cara mengukur `jarak_m`:** ukur dari titik tengah ke titik tengah (misalnya tengah pintu ruangan ke titik belokan) mengikuti jalur yang benar-benar dilewati orang. Alternatif tanpa roll meter: kalibrasi langkah kaki (jalan 10 m, hitung langkah, bagi), lalu catat bahwa jarak adalah estimasi.
 
 ## 5. Daftar periksa per lantai
 - [ ] Semua ruangan penting sudah menjadi simpul
