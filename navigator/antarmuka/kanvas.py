@@ -212,10 +212,7 @@ class KanvasPeta(tk.Canvas):
                 self.create_oval(px - r - 5, py - r - 5, px + r + 5, py + r + 5, outline=tema.AKSEN, width=3, tags=("rute",))
             self.create_oval(px - r, py - r, px + r, py + r, fill=tema.WARNA_SIMPUL.get(s.jenis(), "#555"),
                              outline="#1A1A1A", width=1, tags=("simpul", f"simpul:{s.id}"))
-            self.create_text(px, py + r + 3, anchor="n", text=s.nama, font=tema.FONT_KECIL, fill=tema.TEKS)
-            for n, (teks, rusak) in enumerate(catatan.get(s.id, [])):
-                self.create_text(px, py + r + 17 + 12 * n, anchor="n", text=teks, font=("Segoe UI", 8),
-                                 fill=tema.MERAH if rusak else "#B54708")
+        self.__tulis_label(simpul, catatan)
         if self.__hasil is not None and self.__hasil.ditemukan():       # petunjuk bila rute berlanjut di tempat lain
             lain = []
             for t in self.__hasil.jalur:
@@ -224,12 +221,36 @@ class KanvasPeta(tk.Canvas):
                     lain.append(tempat)
             if lain:
                 self.create_text(12, self.__ukuran()[1] - 10, anchor="sw", font=tema.FONT_TEBAL, fill=tema.AKSEN,
-                                 text="Rute juga melewati: " + ", ".join(lain) + ". Klik sebuah langkah atau ganti lantai.")
+                                 text="Rute juga melewati: " + ", ".join(lain) + ". Ganti lantai untuk melihatnya.")
         for titik, warna, nama in ((self.__asal, tema.HIJAU, "Asal"), (self.__tujuan, tema.MERAH, "Tujuan")):
             if titik is not None and titik.id in self.__posisi:
                 px, py = self.__posisi[titik.id]
                 self.create_oval(px - 15, py - 15, px + 15, py + 15, outline=warna, width=3, tags=("penanda",))
                 self.create_text(px, py - 18, anchor="s", text=nama, font=tema.FONT_TEBAL, fill=warna)
+
+    def __tulis_label(self, simpul, catatan) -> None:
+        """Menulis nama titik beserta keterangannya. Label yang bertabrakan diturunkan sampai terbaca."""
+        lebar = self.__ukuran()[0]
+        terpakai = []                                        # kotak (x1, y1, x2, y2) label yang sudah ditulis
+        for s in sorted(simpul, key=lambda s: self.__posisi[s.id]):
+            px, py = self.__posisi[s.id]
+            atas = py + self.R_SIMPUL + 3
+            teks_teks = [self.create_text(px, atas, anchor="n", text=s.nama, font=tema.FONT_KECIL,
+                                          fill=tema.TEKS, tags=("label",))]
+            for n, (teks, rusak) in enumerate(catatan.get(s.id, [])):
+                teks_teks.append(self.create_text(px, atas + 14 + 12 * n, anchor="n", text=teks, font=("Segoe UI", 8),
+                                                  fill=tema.MERAH if rusak else "#B54708", tags=("label",)))
+            for item in teks_teks:                           # geser ke dalam bila terpotong tepi kanvas
+                x1, _, x2, _ = self.bbox(item)
+                self.move(item, max(4 - x1, 0) + min(lebar - 4 - x2, 0), 0)
+            for _percobaan in range(10):
+                kotak = [self.bbox(item) for item in teks_teks]
+                if not any(a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+                           for a in kotak for b in terpakai):
+                    break
+                for item in teks_teks:
+                    self.move(item, 0, 14)
+            terpakai += [self.bbox(item) for item in teks_teks]
 
     # ---------------- klik ----------------
     def simpul_di(self, x, y):

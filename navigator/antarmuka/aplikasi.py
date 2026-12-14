@@ -4,11 +4,12 @@ from pathlib import Path
 
 from ..graf import GrafDenah
 from ..laporan import LaporanFasilitas
+from ..leaderboard import Leaderboard
 from ..pemuat import PemuatDenah
 from ..pencari import PencariRute
 from ..statistik import Statistik
 from . import tema
-from .halaman import HalamanCariRute, HalamanLaporan, HalamanMenu, HalamanStatistik
+from .halaman import HalamanCariRute, HalamanLaporan, HalamanMenu, HalamanStatistik, HalamanTantangan
 
 
 class Aplikasi(tk.Tk):
@@ -25,6 +26,7 @@ class Aplikasi(tk.Tk):
         self.__pencari = PencariRute(self.__graf)
         self.__laporan = LaporanFasilitas()
         self.__statistik = Statistik()
+        self.__leaderboard = Leaderboard()
         self.__folder = Path(folder_simpan) if folder_simpan else None
         self.__peringatan = []
         if self.__folder is not None:
@@ -36,11 +38,16 @@ class Aplikasi(tk.Tk):
                 self.__statistik.muat(self.__folder / "statistik.json")
             except ValueError as galat:                      # file pengguna rusak: aplikasi tetap jalan
                 self.__peringatan.append(str(galat))
+            try:                                              # terpisah: galat file lain tidak melewati skor
+                self.__leaderboard.muat(self.__folder / "leaderboard.json")
+            except ValueError as galat:
+                self.__peringatan.append(str(galat))
         wadah = tk.Frame(self, background=tema.LATAR)
         wadah.pack(fill="both", expand=True)
         self.__halaman = {}
         for nama, kelas in (("menu", HalamanMenu), ("cari", HalamanCariRute),
-                            ("laporan", HalamanLaporan), ("statistik", HalamanStatistik)):
+                            ("laporan", HalamanLaporan), ("statistik", HalamanStatistik),
+                            ("tantangan", HalamanTantangan)):
             halaman = kelas(wadah, self)
             halaman.place(relx=0, rely=0, relwidth=1, relheight=1)
             self.__halaman[nama] = halaman
@@ -65,6 +72,10 @@ class Aplikasi(tk.Tk):
         return self.__statistik
 
     @property
+    def leaderboard(self) -> Leaderboard:
+        return self.__leaderboard
+
+    @property
     def peringatan(self) -> list:
         return list(self.__peringatan)
 
@@ -78,10 +89,11 @@ class Aplikasi(tk.Tk):
         halaman.saat_ditampilkan()
 
     def simpan(self) -> None:
-        """Menyimpan laporan dan statistik bila folder penyimpanan diberikan."""
+        """Menyimpan laporan, statistik, dan leaderboard bila folder penyimpanan diberikan."""
         if self.__folder is not None:
             self.__laporan.simpan(self.__folder / "laporan.json")
             self.__statistik.simpan(self.__folder / "statistik.json")
+            self.__leaderboard.simpan(self.__folder / "leaderboard.json")
 
     def tutup(self) -> None:
         self.simpan()

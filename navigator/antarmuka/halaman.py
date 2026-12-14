@@ -5,15 +5,19 @@
       |-- HalamanCariRute    : pilih asal, tujuan, profil; lihat rute; ekspor
       |-- HalamanLaporan     : laporkan atau normalkan fasilitas
       |-- HalamanStatistik   : jumlah pencarian dan ruangan terpopuler
+      |-- HalamanTantangan  : misi acak berbatas waktu dan leaderboard
 """
+import time
 import tkinter as tk
 from abc import ABC, abstractmethod
 from pathlib import Path
 from tkinter import filedialog, ttk
 
 from ..laporan import LaporanFasilitas
+from ..misi import MisiTantangan
 from ..pengekspor import EksporCSV, EksporTeks
-from ..strategi import semua_strategi
+from ..simpul import Ruangan
+from ..strategi import RuteBiasa, semua_strategi
 from . import tema
 from .kanvas import KanvasPeta
 
@@ -66,13 +70,12 @@ class HalamanMenu(Halaman):
         menu = (("Cari Rute", "Pilih asal, tujuan, dan profil rute", "cari"),
                 ("Lapor Fasilitas", "Laporkan ramp, pintu, atau lorong bermasalah", "laporan"),
                 ("Statistik Penggunaan", "Jumlah pencarian dan ruangan terpopuler", "statistik"),
-                ("Mode Tantangan", "Segera hadir", None))
+                ("Mode Tantangan", "Temukan ruangan acak secepat mungkin", "tantangan"))
         for teks, ket, tujuan in menu:
             baris = tk.Frame(tengah, background=tema.LATAR)
             baris.pack(fill="x", pady=5)
             tombol = ttk.Button(baris, text=teks, style="Menu.TButton", width=24,
-                                command=(lambda t=tujuan: self._app.tampilkan(t)) if tujuan else None,
-                                state="normal" if tujuan else "disabled")
+                                command=lambda t=tujuan: self._app.tampilkan(t))
             tombol.pack(side="left")
             tk.Label(baris, text=ket, font=tema.FONT_NORMAL, background=tema.LATAR, foreground=tema.ABU).pack(side="left", padx=14)
         graf = self._app.graf
@@ -469,3 +472,178 @@ class HalamanStatistik(Halaman):
 
     def baris_peringkat(self) -> list:
         return list(self.__daftar.get(0, "end"))
+
+
+class HalamanTantangan(Halaman):
+    """Alur: isi nama -> Mulai -> cari ruangan yang diminta -> klik pada peta -> skor masuk leaderboard."""
+
+    def bangun_ui(self) -> None:
+        self.jam = time.monotonic          # sumber waktu; tes menggantinya dengan jam buatan
+        self.__misi = None
+        self.__waktu_mulai = 0.0
+        self.__jadwal = None               # id after() untuk hitung mundur
+        self.__peta_lantai = self._peta_lantai()
+        self._header("Mode Tantangan")
+        isi = tk.Frame(self, background=tema.LATAR)
+        isi.pack(fill="both", expand=True)
+        panel = tk.Frame(isi, background=tema.LATAR, width=380)
+        panel.pack(side="left", fill="y", padx=(14, 8), pady=12)
+        panel.pack_propagate(False)
+        self.__kanvas = KanvasPeta(isi, self._app.graf)
+        self.__kanvas.pack(side="left", fill="both", expand=True, padx=(0, 14), pady=12)
+        self.__kanvas.atur_klik(self.__saat_klik)
+
+        def judul(teks):
+            ttk.Label(panel, text=teks, font=tema.FONT_TEBAL).pack(anchor="w", pady=(8, 2))
+
+        judul("Nama pemain")
+        self.__var_nama = tk.StringVar()
+        ttk.Entry(panel, textvariable=self.__var_nama).pack(fill="x")
+        self.__tombol_mulai = ttk.Button(panel, text="Mulai", style="Aksen.TButton", command=self.mulai)
+        self.__tombol_mulai.pack(anchor="w", pady=10)
+        self.__lbl_misi = tk.Label(panel, text="Tekan Mulai untuk mendapat misi.", wraplength=360, justify="left",
+                                   anchor="w", background=tema.LATAR, foreground=tema.BIRU_TUA, font=tema.FONT_TEBAL)
+        self.__lbl_misi.pack(fill="x")
+        self.__lbl_waktu = tk.Label(panel, text="", anchor="w", background=tema.LATAR, foreground=tema.AKSEN,
+                                    font=("Segoe UI", 20, "bold"))
+        self.__lbl_waktu.pack(fill="x")
+        self.__lbl_status = self._label_status(panel)
+        self.__lbl_status.config(wraplength=360)
+        self.__lbl_status.pack(fill="x")
+        judul("Lantai yang ditampilkan")
+        self.__var_lantai = tk.StringVar()
+        pilihan = ttk.Combobox(panel, textvariable=self.__var_lantai, values=list(self.__peta_lantai), state="readonly")
+        pilihan.pack(fill="x")
+        pilihan.bind("<<ComboboxSelected>>", self.__ganti_lantai)
+        judul("Leaderboard (10 teratas)")
+        self.__daftar = tk.Listbox(panel, activestyle="none", exportselection=False, font=tema.FONT_KECIL,
+                                   relief="solid", borderwidth=1, height=10)
+        self.__daftar.pack(fill="both", expand=True)
+
+        g, l = next(iter(self.__peta_lantai.values()))
+        self.atur_lantai(g, l)
+        self.__segarkan_leaderboard()
+
+    # ---------------- operasi publik (juga dipakai tes) ----------------
+    @property
+    def misi(self):
+        """Misi yang sedang berjalan, atau None."""
+        return self.__misi
+
+    def atur_nama(self, nama: str) -> None:
+        self.__var_nama.set(nama)
+
+    def atur_lantai(self, gedung: str, lantai: int) -> None:
+        self.__kanvas.tampilkan_lantai(gedung, lantai)
+        self.__var_lantai.set(label_lantai(gedung, lantai))
+
+    def mulai(self, misi=None):
+        """Memulai misi (acak bila tidak diberikan) dan menjalankan hitung mundur."""
+        if self.__misi is not None:
+            return self.__misi
+        try:
+            misi = misi or MisiTantangan.buat_acak(self._app.graf)
+        except ValueError as galat:
+            self.__tampil_status(str(galat), tema.MERAH)
+            return None
+        self.__misi, self.__waktu_mulai = misi, self.jam()
+        self.__tombol_mulai.config(state="disabled")
+        self.__kanvas.tampilkan_rute(None)
+        self.__kanvas.tandai(misi.asal, None)
+        self.atur_lantai(misi.asal.gedung, misi.asal.lantai)
+        self.__lbl_misi.config(text=f"Anda berada di {misi.asal.nama}.\nTemukan dan klik: {misi.tujuan.nama}")
+        self.__tampil_status("Ganti lantai bila perlu. Hanya satu kali menebak ruangan.", tema.ABU)
+        self.detak()
+        return misi
+
+    def pilih_titik(self, simpul) -> None:
+        """Memeriksa titik yang diklik. Titik selain ruangan diabaikan agar salah klik tidak menggagalkan misi."""
+        misi = self.__misi
+        if misi is None:
+            self.__tampil_status("Tekan Mulai terlebih dahulu.", tema.ABU)
+            return
+        if not isinstance(simpul, Ruangan) or simpul.id == misi.asal.id:
+            self.__tampil_status("Klik sebuah ruangan selain posisi Anda.", tema.ABU)
+            return
+        waktu = self.jam() - self.__waktu_mulai
+        if misi.periksa(simpul, waktu):
+            self.__berhasil(misi, waktu)
+        else:
+            alasan = "Waktu habis." if waktu > misi.batas_detik else f"Itu {simpul.nama}."
+            self.__gagal(misi, alasan)
+
+    def detak(self) -> None:
+        """Memperbarui hitung mundur; misi gagal bila waktu habis."""
+        self.__batalkan_detak()
+        if self.__misi is None:
+            return
+        sisa = self.__misi.batas_detik - (self.jam() - self.__waktu_mulai)
+        if sisa < 0:
+            self.__gagal(self.__misi, "Waktu habis.")
+            return
+        self.__lbl_waktu.config(text=f"Sisa {sisa:.0f} detik")
+        self.__jadwal = self.after(200, self.detak)
+
+    def baris_leaderboard(self) -> list:
+        return list(self.__daftar.get(0, "end"))
+
+    def status(self) -> str:
+        return self.__lbl_status.cget("text")
+
+    def saat_ditampilkan(self) -> None:
+        self.__kanvas.gambar_denah()
+        self.__segarkan_leaderboard()
+
+    def destroy(self) -> None:
+        self.__batalkan_detak()
+        super().destroy()
+
+    # ---------------- internal ----------------
+    def __berhasil(self, misi, waktu: float) -> None:
+        skor = misi.hitung_skor(waktu)
+        papan = self._app.leaderboard
+        papan.tambah(self.__var_nama.get(), skor)
+        try:
+            self._app.simpan()
+            catatan, warna = "", tema.HIJAU
+        except OSError as galat:
+            catatan, warna = f" Skor gagal disimpan ke file: {galat}", tema.MERAH
+        self.__akhiri()
+        self.__segarkan_leaderboard()
+        self.__tampil_status(f"Benar! {waktu:.1f} detik, skor {skor}, peringkat {papan.peringkat(skor)}.{catatan}", warna)
+        self.__kanvas.tandai(misi.asal, misi.tujuan)
+        self.atur_lantai(misi.asal.gedung, misi.asal.lantai)
+        self.__kanvas.animasikan(self._app.pencari.cari(misi.asal, misi.tujuan, RuteBiasa()))
+
+    def __gagal(self, misi, alasan: str) -> None:
+        self.__akhiri()
+        tempat = label_lantai(misi.tujuan.gedung, misi.tujuan.lantai)
+        self.__tampil_status(f"Misi tidak berhasil. {alasan} {misi.tujuan.nama} ada di {tempat}.", tema.MERAH)
+
+    def __akhiri(self) -> None:
+        self.__batalkan_detak()
+        self.__misi = None
+        self.__lbl_waktu.config(text="")
+        self.__tombol_mulai.config(state="normal")
+
+    def __batalkan_detak(self) -> None:
+        if self.__jadwal is not None:
+            self.after_cancel(self.__jadwal)
+            self.__jadwal = None
+
+    def __segarkan_leaderboard(self) -> None:
+        self.__daftar.delete(0, "end")
+        for urutan, e in enumerate(self._app.leaderboard.top(10), 1):
+            self.__daftar.insert("end", f"{urutan}. {e['nama']} - {e['skor']}")
+        if not self.__daftar.size():
+            self.__daftar.insert("end", "Belum ada skor.")
+
+    def __saat_klik(self, simpul, sisi) -> None:
+        if simpul is not None:
+            self.pilih_titik(simpul)
+
+    def __ganti_lantai(self, _event=None) -> None:
+        self.__kanvas.tampilkan_lantai(*self.__peta_lantai[self.__var_lantai.get()])
+
+    def __tampil_status(self, teks: str, warna: str) -> None:
+        self.__lbl_status.config(text=teks, foreground=warna)
