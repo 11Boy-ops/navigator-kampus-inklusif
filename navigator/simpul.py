@@ -4,7 +4,9 @@ Hierarki pewarisan:
     Simpul (abstrak)
       |-- Ruangan
       |-- Persimpangan
+      |     |-- TitikPintu  (titik di lorong depan pintu; tanpa label)
       |-- PintuMasuk
+      |     |-- PintuTanpaRamp  (menolak pengguna kursi roda)
       |-- AreaTerbuka
       |-- RuangTerbatas   (meng-override bisa_diakses)
 """
@@ -19,7 +21,7 @@ class Simpul(ABC):
       - atribut protected (_koordinat)   boleh dipakai kelas turunan.
     """
 
-    def __init__(self, id, nama, lantai, gedung, koordinat):
+    def __init__(self, id, nama, lantai, gedung, koordinat, kode=None):
         if not id:
             raise ValueError("ID simpul tidak boleh kosong.")
         self.__id = id                  # private
@@ -27,6 +29,7 @@ class Simpul(ABC):
         self.__lantai = lantai          # private
         self.__gedung = gedung          # private
         self._koordinat = koordinat     # protected: (x, y) dalam meter pada sketsa
+        self.__kode = kode or ""        # private: kode singkat ruangan, mis. K10.01.06 (opsional)
 
     # ---- getter (read-only): nilai tidak bisa diubah dari luar kelas ----
     @property
@@ -36,6 +39,15 @@ class Simpul(ABC):
     @property
     def nama(self) -> str:
         return self.__nama
+
+    @property
+    def kode(self) -> str:
+        return self.__kode
+
+    @property
+    def label_peta(self) -> str:
+        """Tulisan di peta: kode singkat bila ada, jika tidak nama lengkap. Nama panjang tidak memenuhi peta."""
+        return self.__kode or self.__nama
 
     @property
     def lantai(self) -> int:
@@ -48,6 +60,15 @@ class Simpul(ABC):
     @property
     def koordinat(self) -> tuple:
         return self._koordinat
+
+    def ramah_kursi_roda(self) -> bool:
+        """Apakah titik ini bisa dipakai pengguna kursi roda."""
+        return True
+
+    @property
+    def berlabel(self) -> bool:
+        """Apakah nama titik ditulis di peta dan titiknya bisa diklik."""
+        return True
 
     def bisa_diakses(self, strategi=None) -> bool:
         """Apakah simpul boleh dilewati menurut sebuah strategi rute.
@@ -73,7 +94,7 @@ class Simpul(ABC):
 
     @classmethod
     def _dari_data(cls, data: dict) -> "Simpul":
-        return cls(*cls._argumen_umum(data))
+        return cls(*cls._argumen_umum(data), kode=data.get("kode"))
 
     @staticmethod
     def _argumen_umum(data: dict) -> tuple:
@@ -90,8 +111,8 @@ class Simpul(ABC):
 class Ruangan(Simpul):
     """Ruang kelas, laboratorium, atau kantor. Punya atribut tambahan: kapasitas."""
 
-    def __init__(self, id, nama, lantai, gedung, koordinat, kapasitas=0):
-        super().__init__(id, nama, lantai, gedung, koordinat)
+    def __init__(self, id, nama, lantai, gedung, koordinat, kapasitas=0, kode=None):
+        super().__init__(id, nama, lantai, gedung, koordinat, kode)
         self.__kapasitas = 0
         self.kapasitas = kapasitas      # lewat setter agar nilainya divalidasi
 
@@ -111,7 +132,7 @@ class Ruangan(Simpul):
 
     @classmethod
     def _dari_data(cls, data: dict) -> "Ruangan":
-        return cls(*cls._argumen_umum(data), kapasitas=data.get("kapasitas") or 0)
+        return cls(*cls._argumen_umum(data), kapasitas=data.get("kapasitas") or 0, kode=data.get("kode"))
 
 
 class Persimpangan(Simpul):
@@ -119,6 +140,19 @@ class Persimpangan(Simpul):
 
     def jenis(self) -> str:
         return "Persimpangan"
+
+
+class TitikPintu(Persimpangan):
+    """Titik di lorong tepat di depan pintu sebuah ruangan. Hanya penghubung: tidak diberi label
+    di peta, tidak bisa diklik, dan tidak memecah petunjuk berjalan di lorong."""
+
+    @property
+    def berlabel(self) -> bool:
+        """Method overriding: titik ini disembunyikan namanya."""
+        return False
+
+    def jenis(self) -> str:
+        return "Titik Pintu"
 
 
 class PintuMasuk(Simpul):
@@ -133,6 +167,17 @@ class AreaTerbuka(Simpul):
 
     def jenis(self) -> str:
         return "Area Terbuka"
+
+
+class PintuTanpaRamp(PintuMasuk):
+    """Pintu masuk yang tidak punya ramp, sehingga tidak bisa dipakai pengguna kursi roda."""
+
+    def ramah_kursi_roda(self) -> bool:
+        """Method overriding: tidak ramah kursi roda."""
+        return False
+
+    def jenis(self) -> str:
+        return "Pintu Tanpa Ramp"
 
 
 class RuangTerbatas(Simpul):
@@ -150,7 +195,9 @@ class RuangTerbatas(Simpul):
 _PETA_TIPE = {
     "ruangan": Ruangan,
     "persimpangan": Persimpangan,
+    "titik_pintu": TitikPintu,
     "pintu_masuk": PintuMasuk,
+    "pintu_tanpa_ramp": PintuTanpaRamp,
     "area_terbuka": AreaTerbuka,
     "ruang_terbatas": RuangTerbatas,
 }

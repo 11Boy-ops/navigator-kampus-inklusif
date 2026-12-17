@@ -19,13 +19,13 @@ from ..pengekspor import EksporCSV, EksporTeks
 from ..simpul import Ruangan
 from ..strategi import RuteBiasa, semua_strategi
 from . import tema
-from .kanvas import KanvasPeta
+from .kanvas import NAMA_KHUSUS, KanvasPeta, nama_gedung, teks_lantai
 
 JENIS_SISI = {"Lorong": "Lorong", "Ramp": "Ramp", "Tangga": "Tangga", "JalurLuar": "Jalur luar"}
 
 
 def label_lantai(gedung, lantai) -> str:
-    return f"{gedung} - Lantai {lantai}"
+    return nama_gedung(gedung) if gedung in NAMA_KHUSUS else f"{gedung} - Lantai {lantai}"
 
 
 class Halaman(tk.Frame, ABC):
@@ -195,7 +195,7 @@ class HalamanCariRute(Halaman):
             self.__lbl_ringkas.config(text=hasil.ringkasan())
             lantai_rute = []
             for t in hasil.jalur:
-                tempat = f"{t.gedung} lantai {t.lantai}"
+                tempat = teks_lantai(t.gedung, t.lantai)
                 if tempat not in lantai_rute:
                     lantai_rute.append(tempat)
             tambahan = f" Melewati: {', '.join(lantai_rute)}." if len(lantai_rute) > 1 else ""

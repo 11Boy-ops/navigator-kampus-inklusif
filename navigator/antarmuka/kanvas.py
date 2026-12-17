@@ -2,9 +2,29 @@
 import math
 import tkinter as tk
 
+from ..simpul import AreaTerbuka
+from ..sisi import JalurLuar
 from . import tema
 
-NAMA_JENIS = {"Lorong": "lorong", "Ramp": "ramp", "Tangga": "tangga", "JalurLuar": "jalur luar"}
+NAMA_JENIS = {"Lorong": "lorong", "Selasar": "selasar", "Ramp": "ramp", "Tangga": "tangga", "JalurLuar": "jalur luar"}
+# Gaya garis tiap jenis penghubung. Dipakai peta dan legenda, sehingga keduanya selalu sama.
+GAYA_GARIS = {"lorong": dict(fill=tema.GARIS, width=3),
+              "selasar": dict(fill=tema.GARIS, width=3, dash=(2, 4)),
+              "ramp": dict(fill=tema.TEAL, width=3, dash=(8, 4)),
+              "jalur luar": dict(fill=tema.GARIS, width=3, dash=(12, 5)),
+              "rusak": dict(fill=tema.MERAH, width=4, dash=(6, 4))}
+KETERANGAN_GARIS = {"lorong": "lorong", "selasar": "selasar", "ramp": "ramp", "jalur luar": "jalur luar",
+                    "rusak": "rusak (dilaporkan)"}
+NAMA_KHUSUS = {"LUAR": "Area Luar"}          # kode gedung khusus yang ditampilkan dengan nama biasa
+
+
+def nama_gedung(kode: str) -> str:
+    return NAMA_KHUSUS.get(kode, kode)
+
+
+def teks_lantai(gedung: str, lantai: int) -> str:
+    """'K10 lantai 2', atau 'Area Luar' untuk gedung khusus yang tidak berlantai."""
+    return NAMA_KHUSUS[gedung] if gedung in NAMA_KHUSUS else f"{gedung} lantai {lantai}"
 
 
 def jarak_titik_ke_garis(px, py, x1, y1, x2, y2) -> float:
@@ -15,6 +35,38 @@ def jarak_titik_ke_garis(px, py, x1, y1, x2, y2) -> float:
         return math.hypot(px - x1, py - y1)
     t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / panjang2))
     return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def titik_luar_tetangga(graf, simpul_tampil) -> list:
+    """Titik area terbuka milik gedung lain yang tersambung jalur luar ke titik-titik tampilan ini.
+
+    Dipakai tampilan Area Luar: titik tepat sebelum ramp (mis. Area Luar K10) milik gedungnya, tetapi
+    letaknya di area luar, jadi ikut tampil di sana. Mengembalikan daftar (titik, hub, jarak_m)."""
+    ada = {s.id for s in simpul_tampil}
+    hasil = {}
+    for sisi in graf.daftar_sisi():
+        if isinstance(sisi, JalurLuar):
+            for hub, lain in ((sisi.asal, sisi.tujuan), (sisi.tujuan, sisi.asal)):
+                if hub.id in ada and lain.id not in ada and isinstance(lain, AreaTerbuka):
+                    hasil.setdefault(lain.id, (lain, hub, sisi.jarak_m))
+    return list(hasil.values())
+
+
+def tata_letak_luar(tetangga) -> dict:
+    """Koordinat tampilan (meter) titik luar di sekeliling hub: {id: (x, y)}.
+
+    Tiap titik diletakkan sejauh panjang jalur luarnya (jadi jaraknya sesuai skala). Titik diurutkan menurut
+    kode gedung lalu disebar dari barat ke timur, sehingga K02 di kiri dan K10 di kanan seperti denah kampus.
+    Koordinat ini hanya untuk menggambar; rute memakai jarak_m."""
+    kelompok = {}
+    for titik, hub, jarak in sorted(tetangga, key=lambda t: (t[0].gedung, t[0].id)):
+        kelompok.setdefault(hub.id, (hub, []))[1].append((titik, jarak))
+    hasil = {}
+    for hub, anggota in kelompok.values():
+        for i, (titik, jarak) in enumerate(anggota):
+            sudut = 0.0 if len(anggota) == 1 else math.pi * (1 - i / (len(anggota) - 1))      # pi = barat, 0 = timur
+            hasil[titik.id] = (hub.koordinat[0] + jarak * math.cos(sudut), hub.koordinat[1] - jarak * math.sin(sudut))
+    return hasil
 
 
 class KanvasPeta(tk.Canvas):
@@ -41,6 +93,8 @@ class KanvasPeta(tk.Canvas):
         self.__batas = None                  # jumlah ruas rute yang sudah tampil saat animasi (None = semua)
         self.__animasi = None                # id jadwal after() agar bisa dibatalkan
         self.__posisi, self.__obj, self.__sisi_lantai = {}, {}, []
+        self.__sisi_terlihat = []            # sisi yang benar-benar digambar (tanpa ambang pintu)
+        self.__koordinat = {}                # id simpul -> (x, y) meter yang dipakai untuk menggambar
         self.__tf = (1.0, 0.0, 0.0)          # skala, geser x, geser y
         self.__saat_klik = None
         self.bind("<Button-1>", self.__klik)
@@ -94,12 +148,13 @@ class KanvasPeta(tk.Canvas):
 
     def sorot_langkah(self, indeks: int) -> None:
         """Menyorot satu langkah rute dan berpindah ke lantai tempat langkah itu dimulai."""
-        if self.__hasil is None or not (0 <= indeks < len(self.__hasil.sisi)):
+        if self.__hasil is None or not (0 <= indeks < len(self.__hasil.ruas_langkah())):
             return
         self.__batalkan_animasi()
-        awal = self.__hasil.jalur[indeks]
+        dari, sampai = self.__hasil.ruas_langkah()[indeks]
+        awal = self.__hasil.jalur[dari]
         self.__lantai = (awal.gedung, awal.lantai)
-        self.__langkah_sorot = indeks
+        self.__langkah_sorot = range(dari, sampai)
         self.gambar_denah()
 
     # ---------------- animasi ----------------
@@ -131,7 +186,7 @@ class KanvasPeta(tk.Canvas):
 
     def __atur_transformasi(self, simpul) -> None:
         w, h = self.__ukuran()
-        xs, ys = [s.koordinat[0] for s in simpul], [s.koordinat[1] for s in simpul]
+        xs, ys = [self.__koordinat[s.id][0] for s in simpul], [self.__koordinat[s.id][1] for s in simpul]
         lebar_nyata, tinggi_nyata = max(xs) - min(xs), max(ys) - min(ys)
         skala = min(max(w - 2 * self.MARGIN, 50) / max(lebar_nyata, 1.0),
                     max(h - 2 * self.MARGIN, 50) / max(tinggi_nyata, 1.0), self.SKALA_MAKS)
@@ -156,18 +211,24 @@ class KanvasPeta(tk.Canvas):
     def gambar_denah(self) -> None:
         """Menggambar ulang semua: sorotan, garis, rute, titik, label, dan penanda."""
         self.delete("all")
-        self.__posisi, self.__obj, self.__sisi_lantai = {}, {}, []
+        self.__posisi, self.__obj, self.__sisi_lantai, self.__sisi_terlihat = {}, {}, [], []
         if self.__lantai is None:
             return
         simpul = [s for s in self.__graf.daftar_simpul() if (s.gedung, s.lantai) == self.__lantai]
         if not simpul:
             return
+        self.__koordinat = {s.id: s.koordinat for s in simpul}
+        if self.__lantai[0] in NAMA_KHUSUS:                  # Area Luar: sertakan titik luar milik gedung lain
+            tetangga = titik_luar_tetangga(self.__graf, simpul)
+            self.__koordinat.update(tata_letak_luar(tetangga))
+            simpul += [t[0] for t in tetangga]
         self.__atur_transformasi(simpul)
         skala, ox, oy = self.__tf
         for s in simpul:
             self.__obj[s.id] = s
-            self.__posisi[s.id] = (s.koordinat[0] * skala + ox, s.koordinat[1] * skala + oy)
-        self.create_text(12, 10, anchor="nw", text=f"{self.__lantai[0]} - Lantai {self.__lantai[1]}",
+            x, y = self.__koordinat[s.id]
+            self.__posisi[s.id] = (x * skala + ox, y * skala + oy)
+        self.create_text(12, 10, anchor="nw", text=nama_gedung(self.__lantai[0]) if self.__lantai[0] in NAMA_KHUSUS else f"{self.__lantai[0]} - Lantai {self.__lantai[1]}",
                          font=tema.FONT_JUDUL, fill=tema.BIRU_TUA)
 
         catatan = {}                                         # id simpul -> keterangan sisi ke lantai/gedung lain
@@ -177,38 +238,36 @@ class KanvasPeta(tk.Canvas):
                 self.__sisi_lantai.append(sisi)
             elif ada_a or ada_b:
                 dalam, luar = (sisi.asal, sisi.tujuan) if ada_a else (sisi.tujuan, sisi.asal)
-                tempat = luar.gedung if luar.gedung != dalam.gedung else f"lantai {luar.lantai}"
+                tempat = nama_gedung(luar.gedung) if luar.gedung != self.__lantai[0] else f"lantai {luar.lantai}"
                 teks = f"{NAMA_JENIS.get(type(sisi).__name__, 'sisi')} -> {tempat}"
                 catatan.setdefault(dalam.id, []).append((teks + (" (RUSAK)" if not sisi.bisa_dilewati() else ""), not sisi.bisa_dilewati()))
 
-        if self.__sisi_sorot in self.__sisi_lantai:          # halo kuning di bawah garis terpilih
+        # Pintu ruangan langsung membuka ke lorong utama: garis penghubungnya tidak digambar (kecuali bila rusak).
+        self.__sisi_terlihat = [s for s in self.__sisi_lantai if not s.ambang_pintu() or not s.bisa_dilewati()]
+        if self.__sisi_sorot in self.__sisi_terlihat:          # halo kuning di bawah garis terpilih
             x1, y1 = self.__posisi[self.__sisi_sorot.asal.id]
             x2, y2 = self.__posisi[self.__sisi_sorot.tujuan.id]
             self.create_line(x1, y1, x2, y2, fill="#FFD43B", width=13, capstyle="round")
-        for sisi in self.__sisi_lantai:
+        for sisi in self.__sisi_terlihat:
             x1, y1 = self.__posisi[sisi.asal.id]
             x2, y2 = self.__posisi[sisi.tujuan.id]
-            if not sisi.bisa_dilewati():
-                self.create_line(x1, y1, x2, y2, fill=tema.MERAH, width=4, dash=(6, 4), tags=("sisi", "rusak"))
-            elif type(sisi).__name__ == "Ramp":
-                self.create_line(x1, y1, x2, y2, fill=tema.TEAL, width=3, dash=(8, 4), tags=("sisi",))
-            else:
-                self.create_line(x1, y1, x2, y2, fill=tema.GARIS, width=3, tags=("sisi",))
-            if math.hypot(x2 - x1, y2 - y1) > 45:
+            jenis = self.__jenis_garis(sisi)
+            self.create_line(x1, y1, x2, y2, **GAYA_GARIS[jenis], tags=("sisi", "rusak") if jenis == "rusak" else ("sisi",))
+            if sisi.asal.berlabel and sisi.tujuan.berlabel and math.hypot(x2 - x1, y2 - y1) > 45:
                 self.create_text((x1 + x2) / 2 + 4, (y1 + y2) / 2 - 8, text=f"{sisi.jarak_m:g} m",
                                  font=tema.FONT_KECIL, fill=tema.ABU)
 
         segmen = self.__segmen_rute()
         for i, x1, y1, x2, y2 in segmen[:len(segmen) if self.__batas is None else self.__batas]:
-            sorot = i == self.__langkah_sorot
+            sorot = self.__langkah_sorot is not None and i in self.__langkah_sorot
             self.create_line(x1, y1, x2, y2, fill=tema.BIRU_TUA if sorot else tema.AKSEN,
                              width=9 if sorot else 6, capstyle="round", tags=("rute",))
 
         id_rute = {t.id for t in self.__hasil.jalur} if self.__hasil is not None and self.__hasil.ditemukan() else set()
         for s in simpul:
             px, py = self.__posisi[s.id]
-            r = self.R_SIMPUL
-            if s.id in id_rute and self.__batas is None:          # cincin oranye: titik ini dilewati rute
+            r = self.R_SIMPUL if s.berlabel else 4
+            if s.berlabel and s.id in id_rute and self.__batas is None:          # cincin oranye: titik ini dilewati rute
                 self.create_oval(px - r - 5, py - r - 5, px + r + 5, py + r + 5, outline=tema.AKSEN, width=3, tags=("rute",))
             self.create_oval(px - r, py - r, px + r, py + r, fill=tema.WARNA_SIMPUL.get(s.jenis(), "#555"),
                              outline="#1A1A1A", width=1, tags=("simpul", f"simpul:{s.id}"))
@@ -216,7 +275,7 @@ class KanvasPeta(tk.Canvas):
         if self.__hasil is not None and self.__hasil.ditemukan():       # petunjuk bila rute berlanjut di tempat lain
             lain = []
             for t in self.__hasil.jalur:
-                tempat = f"{t.gedung} lantai {t.lantai}"
+                tempat = teks_lantai(t.gedung, t.lantai)
                 if (t.gedung, t.lantai) != self.__lantai and tempat not in lain:
                     lain.append(tempat)
             if lain:
@@ -226,31 +285,103 @@ class KanvasPeta(tk.Canvas):
             if titik is not None and titik.id in self.__posisi:
                 px, py = self.__posisi[titik.id]
                 self.create_oval(px - 15, py - 15, px + 15, py + 15, outline=warna, width=3, tags=("penanda",))
-                self.create_text(px, py - 18, anchor="s", text=nama, font=tema.FONT_TEBAL, fill=warna)
+                if not self.__hanya_mendatar(titik):        # ada garis atau nama di atas/bawah: penanda di samping
+                    self.create_text(px + 18, py, anchor="w", text=nama, font=tema.FONT_TEBAL, fill=warna)
+                else:
+                    penanda = self.create_text(px, py - 18, anchor="s", text=nama, font=tema.FONT_TEBAL, fill=warna)
+                    kotak_label = [self.bbox(i) for i in self.find_withtag("label")]
+                    for _naik in range(6):                  # naikkan bila menimpa nama titik lain
+                        x1, y1, x2, y2 = self.bbox(penanda)
+                        if not any(x1 < k[2] and k[0] < x2 and y1 < k[3] and k[1] < y2 for k in kotak_label):
+                            break
+                        self.move(penanda, 0, -12)
+        self.__gambar_legenda()
+
+    @staticmethod
+    def __jenis_garis(sisi) -> str:
+        if not sisi.bisa_dilewati():
+            return "rusak"
+        return {"Ramp": "ramp", "Selasar": "selasar", "JalurLuar": "jalur luar"}.get(type(sisi).__name__, "lorong")
+
+    def __gambar_legenda(self) -> None:
+        """Arti garis di pojok kanan atas. Hanya muncul bila lantai ini memuat dua jenis garis atau lebih."""
+        ada = {self.__jenis_garis(s) for s in self.__sisi_terlihat}
+        if len(ada) < 2:
+            return
+        kanan, y = self.__ukuran()[0] - 12, 10
+        for jenis in (j for j in GAYA_GARIS if j in ada):
+            teks = self.create_text(kanan, y, anchor="ne", text=KETERANGAN_GARIS[jenis], font=tema.FONT_KECIL,
+                                    fill=tema.ABU, tags=("legenda",))
+            x1, y1, _, y2 = self.bbox(teks)
+            tengah = (y1 + y2) / 2
+            self.create_line(x1 - 40, tengah, x1 - 8, tengah, **GAYA_GARIS[jenis], tags=("legenda",))
+            y = y2 + 6
 
     def __tulis_label(self, simpul, catatan) -> None:
         """Menulis nama titik beserta keterangannya. Label yang bertabrakan diturunkan sampai terbaca."""
         lebar = self.__ukuran()[0]
-        terpakai = []                                        # kotak (x1, y1, x2, y2) label yang sudah ditulis
-        for s in sorted(simpul, key=lambda s: self.__posisi[s.id]):
+        terpakai = []                    # kotak (x1, y1, x2, y2) yang tidak boleh tertimpa: titik dan label
+        for s in simpul:
             px, py = self.__posisi[s.id]
-            atas = py + self.R_SIMPUL + 3
-            teks_teks = [self.create_text(px, atas, anchor="n", text=s.nama, font=tema.FONT_KECIL,
-                                          fill=tema.TEKS, tags=("label",))]
-            for n, (teks, rusak) in enumerate(catatan.get(s.id, [])):
-                teks_teks.append(self.create_text(px, atas + 14 + 12 * n, anchor="n", text=teks, font=("Segoe UI", 8),
-                                                  fill=tema.MERAH if rusak else "#B54708", tags=("label",)))
-            for item in teks_teks:                           # geser ke dalam bila terpotong tepi kanvas
+            r = self.R_SIMPUL if s.berlabel else 4
+            terpakai.append((px - r, py - r, px + r, py + r))
+
+        def bentrok(items) -> bool:
+            return any(a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+                       for a in (self.bbox(i) for i in items) for b in terpakai)
+
+        for s in sorted((s for s in simpul if s.berlabel), key=lambda s: self.__posisi[s.id]):
+            px, py = self.__posisi[s.id]
+            keterangan = catatan.get(s.id, [])
+            items = [self.create_text(px, py, anchor="n", text=s.label_peta, font=tema.FONT_KECIL,
+                                      fill=tema.TEKS, tags=("label",))]
+            for teks, rusak in keterangan:
+                items.append(self.create_text(px, py, anchor="n", text=teks, font=("Segoe UI", 8),
+                                              fill=tema.MERAH if rusak else "#B54708", tags=("label",)))
+            for item in items:                                  # geser ke dalam bila terpotong tepi kanvas
                 x1, _, x2, _ = self.bbox(item)
                 self.move(item, max(4 - x1, 0) + min(lebar - 4 - x2, 0), 0)
-            for _percobaan in range(10):
-                kotak = [self.bbox(item) for item in teks_teks]
-                if not any(a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
-                           for a in kotak for b in terpakai):
+            # tinggi huruf berbeda antar komputer, jadi baris disusun dari ukuran yang benar-benar tergambar
+            for di_atasnya, item in zip(items, items[1:]):
+                self.move(item, 0, self.bbox(di_atasnya)[3] - self.bbox(item)[1])
+            tinggi = self.bbox(items[-1])[3] - self.bbox(items[0])[1]
+            baris = self.bbox(items[0])[3] - self.bbox(items[0])[1]
+            di_atas = self.__di_atas_lorong(s)                  # ruangan di atas lorong: label di atasnya
+            bawah = py + self.R_SIMPUL + 3
+            atas = py - self.R_SIMPUL - 3 - tinggi
+            y, cadangan, langkah = (atas, bawah, -baris) if di_atas else (bawah, atas, baris)
+            seberang = [cadangan] if self.__hanya_mendatar(s) else []   # ruangan tidak dipindah menimpa lorong
+            geser_x, ketemu = 0, False
+            for calon in [y, *seberang] + [y + langkah * k for k in range(1, 11)]:     # lalu makin menjauh
+                for dx in (0, -26, 26, -52, 52):                # sebelum turun lebih jauh, coba geser ke samping
+                    geser = calon - self.bbox(items[0])[1]
+                    for item in items:
+                        self.move(item, dx - geser_x, geser)
+                    geser_x = dx
+                    kotak = [self.bbox(item) for item in items]
+                    if min(k[0] for k in kotak) < 2 or max(k[2] for k in kotak) > lebar - 2:
+                        continue                                # keluar dari kanvas
+                    ketemu = not bentrok(items)
+                    if ketemu:
+                        break
+                if ketemu:
                     break
-                for item in teks_teks:
-                    self.move(item, 0, 14)
-            terpakai += [self.bbox(item) for item in teks_teks]
+            terpakai += [self.bbox(item) for item in items]
+
+    def __tinggi_tetangga(self, simpul) -> list:
+        """Selisih posisi tegak (piksel) semua tetangga titik ini di lantai yang tampil."""
+        py = self.__posisi[simpul.id][1]
+        return [self.__posisi[sisi.simpul_lain(simpul).id][1] - py for sisi in self.__sisi_lantai
+                if simpul.id in (sisi.asal.id, sisi.tujuan.id)]
+
+    def __di_atas_lorong(self, simpul) -> bool:
+        """True bila semua tetangga titik ini berada di bawahnya."""
+        selisih = self.__tinggi_tetangga(simpul)
+        return bool(selisih) and all(d > 5 for d in selisih)
+
+    def __hanya_mendatar(self, simpul) -> bool:
+        """True bila semua garis dari titik ini mendatar, sehingga sisi atas dan bawahnya kosong."""
+        return all(abs(d) <= 5 for d in self.__tinggi_tetangga(simpul))
 
     # ---------------- klik ----------------
     def simpul_di(self, x, y):
@@ -258,14 +389,14 @@ class KanvasPeta(tk.Canvas):
         terbaik, jarak_terbaik = None, 14.0
         for id_, (px, py) in self.__posisi.items():
             d = math.hypot(x - px, y - py)
-            if d <= jarak_terbaik:
+            if d <= jarak_terbaik and self.__obj[id_].berlabel:
                 terbaik, jarak_terbaik = self.__obj[id_], d
         return terbaik
 
     def sisi_di(self, x, y):
         """Sisi (garis) terdekat dari titik klik (maksimal 8 piksel), atau None."""
         terbaik, jarak_terbaik = None, 8.0
-        for sisi in self.__sisi_lantai:
+        for sisi in self.__sisi_terlihat:
             x1, y1 = self.__posisi[sisi.asal.id]
             x2, y2 = self.__posisi[sisi.tujuan.id]
             d = jarak_titik_ke_garis(x, y, x1, y1, x2, y2)

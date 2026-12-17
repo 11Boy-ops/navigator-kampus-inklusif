@@ -78,6 +78,10 @@ class RuteKursiRoda(StrategiRute):
 
     NAMA = "Kursi Roda"
 
+    def simpul_boleh(self, simpul) -> bool:
+        """Method overriding: titik yang tidak ramah kursi roda (pintu tanpa ramp) ditolak."""
+        return simpul.ramah_kursi_roda()
+
     def bobot_sisi(self, sisi, hujan: bool = False) -> float:
         if not sisi.ramah_kursi_roda():
             return math.inf

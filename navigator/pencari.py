@@ -18,10 +18,12 @@ class PencariRute:
     def cari(self, asal, tujuan, strategi, hujan: bool = False) -> HasilRute:
         """Mencari rute dari asal ke tujuan. asal/tujuan boleh berupa objek Simpul atau ID (str)."""
         asal, tujuan = self.__ke_simpul(asal), self.__ke_simpul(tujuan)
-        if not tujuan.bisa_diakses(strategi):
-            return HasilRute.gagal(f"Tujuan '{tujuan.nama}' adalah area terbatas dan tidak dapat diakses.")
-        if not asal.bisa_diakses(strategi):
-            return HasilRute.gagal(f"Titik asal '{asal.nama}' adalah area terbatas dan tidak dapat diakses.")
+        for peran, titik in (("Tujuan", tujuan), ("Titik asal", asal)):
+            if not titik.bisa_diakses():
+                return HasilRute.gagal(f"{peran} '{titik.nama}' adalah area terbatas dan tidak dapat diakses.")
+            if not titik.bisa_diakses(strategi):
+                return HasilRute.gagal(f"{peran} '{titik.nama}' tidak punya ramp, jadi tidak bisa dipakai "
+                                       f"profil {strategi.nama()}.")
         if asal.id == tujuan.id:
             return HasilRute.berhasil([asal], [], 0.0)
         hasil = self.__dijkstra(asal, tujuan, strategi, hujan)

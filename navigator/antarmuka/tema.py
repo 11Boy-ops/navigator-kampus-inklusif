@@ -8,7 +8,7 @@ TEAL_MUDA, LATAR, TEKS, ABU = "#D6EEF2", "#F4F7FA", "#1A1A1A", "#667085"
 AKSEN, MERAH, HIJAU, GARIS = "#E8590C", "#C92A2A", "#2B8A3E", "#98A2B3"
 
 # Warna titik menurut hasil Simpul.jenis() (polymorphism: tiap kelas simpul menyebut jenisnya sendiri)
-WARNA_SIMPUL = {"Ruangan": "#7F77DD", "Persimpangan": "#98A2B3", "Pintu Masuk": "#1D9E75",
+WARNA_SIMPUL = {"Ruangan": "#7F77DD", "Persimpangan": "#98A2B3", "Titik Pintu": "#98A2B3", "Pintu Masuk": "#1D9E75", "Pintu Tanpa Ramp": "#BA7517",
                 "Area Terbuka": "#639922", "Ruang Terbatas": "#E24B4A"}
 
 FONT_NORMAL = ("Segoe UI", 10)

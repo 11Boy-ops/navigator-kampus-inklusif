@@ -3,12 +3,15 @@
 Hierarki pewarisan:
     Sisi (abstrak)
       |-- Lorong
+      |     |-- Selasar
       |-- Tangga
       |-- Ramp
       |-- JalurLuar
 Setiap turunan meng-override ramah_kursi_roda() dan waktu_tempuh().
 """
 from abc import ABC, abstractmethod
+
+from .simpul import Ruangan, TitikPintu
 
 KONDISI_BAIK = "baik"
 KONDISI_RUSAK = "rusak"
@@ -81,6 +84,14 @@ class Sisi(ABC):
         """Kalimat petunjuk untuk melewati sisi ini dari simpul 'dari' ke simpul 'ke'."""
         return f"{self.KATA_KERJA} dari {dari.nama} ke {ke.nama} ({self.jarak_m:.0f} m)"
 
+    def ambang_pintu(self) -> bool:
+        """True bila sisi ini hanya langkah dari titik di lorong ke pintu ruangannya.
+
+        Pintu ruangan langsung membuka ke lorong utama, tidak ada lorong tersendiri di antaranya. Sisi
+        seperti ini tetap dihitung dalam rute (jaraknya kecil), tetapi tidak digambar sebagai garis di peta."""
+        ujung = (self.__asal, self.__tujuan)
+        return any(isinstance(u, TitikPintu) for u in ujung) and any(isinstance(u, Ruangan) for u in ujung)
+
     # ---- method abstrak: perilaku berbeda di tiap kelas turunan ----
     @abstractmethod
     def ramah_kursi_roda(self) -> bool:
@@ -130,6 +141,12 @@ class Lorong(Sisi):
 
     def waktu_tempuh(self, hujan: bool = False) -> float:
         return self.jarak_m / KECEPATAN_JALAN
+
+
+class Selasar(Lorong):
+    """Selasar atau teras beratap yang datar, biasanya di luar ruangan tertutup. Sifatnya sama dengan lorong."""
+
+    KATA_KERJA = "Berjalan lewat selasar"
 
 
 class Tangga(Sisi):
@@ -204,4 +221,4 @@ class JalurLuar(Sisi):
 
 
 # Pemetaan nilai kolom 'tipe' pada denah.json ke kelas yang sesuai
-_PETA_TIPE = {"lorong": Lorong, "tangga": Tangga, "ramp": Ramp, "jalur_luar": JalurLuar}
+_PETA_TIPE = {"lorong": Lorong, "selasar": Selasar, "tangga": Tangga, "ramp": Ramp, "jalur_luar": JalurLuar}

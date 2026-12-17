@@ -55,8 +55,9 @@ class EksporCSV(Pengekspor):
         with open(tujuan, "w", newline="", encoding="utf-8-sig") as f:
             tulis = csv.writer(f, delimiter=self.__pemisah)
             tulis.writerow(self.KOLOM)
-            for i, s in enumerate(sisi):
-                tulis.writerow([i + 1, jalur[i].nama, jalur[i + 1].nama, type(s).__name__, self.__angka(s.jarak_m), langkah[i]])
+            for no, ((a, b), teks) in enumerate(zip(hasil.ruas_langkah(), langkah), 1):
+                jarak = sum(s.jarak_m for s in sisi[a:b])
+                tulis.writerow([no, jalur[a].nama, jalur[b].nama, type(sisi[a]).__name__, self.__angka(jarak), teks])
             tulis.writerow(["", "TOTAL", "", "", self.__angka(hasil.total_jarak), f"estimasi waktu {hasil.waktu_detik:.0f} detik"])
         return tujuan
 
