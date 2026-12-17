@@ -5,19 +5,19 @@ from navigator import EksporCSV, EksporTeks, LaporanFasilitas, PemuatDenah, Penc
 
 graf = PemuatDenah().muat("data/denah.json")
 pencari, laporan, statistik = PencariRute(graf), LaporanFasilitas(), Statistik()
-profil, tujuan = RuteKursiRoda(), graf.ambil_simpul("K10-1-R101")
+profil, tujuan = RuteKursiRoda(), graf.ambil_simpul("K02-1-R09")           # K2.01.09 dari Area Luar
 
 
 def cari():
-    hasil = pencari.cari("K10-1-PM", tujuan, profil)
+    hasil = pencari.cari("LUAR-1-HUB", tujuan, profil)
     statistik.catat(hasil, tujuan)
     print("  ", hasil.ringkasan())
     return hasil
 
 
 print("1) Rute normal untuk Kursi Roda"); hasil = cari()
-ramp = next(s for s in graf.daftar_sisi() if isinstance(s, Ramp))
-print("2) Ramp masuk dilaporkan rusak"); laporan.lapor(ramp, "Ramp tertutup"); cari()
+ramp = next(s for s in hasil.sisi if isinstance(s, Ramp))                    # ramp yang memang dilewati rute ini
+print(f"2) {ramp.asal.nama} - {ramp.tujuan.nama} (ramp) dilaporkan rusak"); laporan.lapor(ramp, "Ramp tertutup"); cari()
 print("   laporan aktif:", [(r['asal'], r['tujuan'], r['alasan']) for r in laporan.daftar_aktif()])
 print("3) Ramp diperbaiki"); laporan.perbaiki(ramp); hasil = cari()
 

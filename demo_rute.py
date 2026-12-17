@@ -1,14 +1,14 @@
 """Demo pencarian rute di terminal. Contoh pemakaian:
-    python demo_rute.py                                   (rute contoh)
-    python demo_rute.py K10-1-PM K10-2-R201 --hujan       (ID simpul dari data/denah.json)
+    python demo_rute.py                                    (Pintu Utara K10 -> K10.02.01; kursi roda tidak punya rute)
+    python demo_rute.py LUAR-1-HUB K02-1-R09 --hujan       (ID simpul dari data/denah.json)
 """
 import argparse
 
 from navigator import PemuatDenah, PencariRute, semua_strategi
 
 p = argparse.ArgumentParser(description="Cari rute pada denah untuk semua profil.")
-p.add_argument("asal", nargs="?", default="K10-1-PM")
-p.add_argument("tujuan", nargs="?", default="K10-2-R201")
+p.add_argument("asal", nargs="?", default="K10-1-PMU")
+p.add_argument("tujuan", nargs="?", default="K10-2-R01")
 p.add_argument("--hujan", action="store_true", help="aktifkan mode hujan")
 p.add_argument("--data", default="data/denah.json")
 a = p.parse_args()
