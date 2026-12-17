@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "versi": 1,
+    "satuan_jarak": "meter",
+    "arah_sisi": "dua arah"
+  },
+  "gedung": [
+    {
+      "kode": "LUAR",
+      "nama": "Area Luar",
+      "lantai": [
+        1
+      ]
+    }
+  ],
+  "simpul": [
+    {
+      "id": "LUAR-1-HUB",
+      "gedung": "LUAR",
+      "lantai": 1,
+      "nama": "Area Luar",
+      "tipe": "area_terbuka",
+      "x": 0.0,
+      "y": 0.0,
+      "catatan": "Titik bersama untuk semua gedung; posisi di peta tidak berskala"
+    }
+  ],
+  "sisi": []
+}

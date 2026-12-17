@@ -1,0 +1,18 @@
+﻿berkas,jumlah,contoh,catatan
+simpul.csv,1,K10-1-AL,Titik tepat sebelum ramp / masuk area gedung K10. ESTIMASI posisi
+simpul.csv,11,K10-1-PMU; K10-2-PMU; K10-2-R01 ...,ESTIMASI posisi
+simpul.csv,19,K10-1-R01; K10-1-R06; K10-1-R02 ...,ESTIMASI posisi dari sketsa
+simpul.csv,1,K10-1-PMS,BELUM DIMODELKAN: dari luar dicapai lewat tangga kecil (belum ada penghubung luar)
+simpul.csv,1,K02-1-AL,Titik tepat sebelum ramp / masuk area gedung K02. ESTIMASI posisi
+simpul.csv,1,K02-1-PB,"Bebas anak tangga; membuka ke luar, ada ramp kecil. BELUM DIMODELKAN: jalur ke luar"
+sisi.csv,8,K10-1-TGU - K10-1-PMU; K10-1-TGS - K10-1-PMS; K10-2-TGU - K10-2-PMU ...,ESTIMASI
+sisi.csv,37,K10-1-D01 - K10-1-R01; K10-1-D02 - K10-1-R06; K10-1-D03 - K10-1-R02 ...,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+sisi.csv,19,K10-1-PMU - K10-1-D01; K10-1-D01 - K10-1-D02; K10-1-D02 - K10-1-D03 ...,ESTIMASI posisi dari sketsa
+sisi.csv,1,K10-2-PMU - K10-2-D01,ESTIMASI posisi
+sisi.csv,1,K10-1-AL - K10-1-TGU,ESTIMASI panjang; kemiringan belum diukur
+sisi.csv,6,K10-1-TGU - K10-2-TGU; K10-2-TGU - K10-3-TGU; K10-1-TGS - K10-2-TGS ...,"ESTIMASI, belum diukur"
+sisi.csv,1,K02-1-AL - K02-1-B1,Ramp awal setelah area luar. ESTIMASI panjang; kemiringan belum diukur
+sisi.csv,1,K02-1-B1 - K02-1-B2,ESTIMASI panjang selasar
+sisi.csv,1,K02-1-B2 - K02-1-PG,Ramp kecil tepat sebelum pintu masuk. ESTIMASI panjang; kemiringan belum diukur
+sisi.csv,1,LUAR-1-HUB - K10-1-AL,ESTIMASI SEMENTARA 20 m: Area Luar ke Area Luar K10 (sebelum ramp) belum diukur
+sisi.csv,1,LUAR-1-HUB - K02-1-AL,ESTIMASI SEMENTARA 20 m: Area Luar ke Area Luar K02 (sebelum ramp) belum diukur

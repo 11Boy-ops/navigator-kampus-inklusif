@@ -6,6 +6,13 @@
   },
   "gedung": [
     {
+      "kode": "LUAR",
+      "nama": "Area Luar",
+      "lantai": [
+        1
+      ]
+    },
+    {
       "kode": "K10",
       "nama": "Gedung K10",
       "lantai": [
@@ -25,71 +32,506 @@
   ],
   "simpul": [
     {
-      "id": "K10-1-PM",
-      "gedung": "K10",
+      "id": "LUAR-1-HUB",
+      "gedung": "LUAR",
       "lantai": 1,
-      "nama": "Pintu Masuk K10",
-      "tipe": "pintu_masuk",
+      "nama": "Area Luar",
+      "tipe": "area_terbuka",
       "x": 0.0,
-      "y": 8.0,
-      "catatan": "CONTOH - ganti dengan hasil survei"
-    },
-    {
-      "id": "K10-1-LB",
-      "gedung": "K10",
-      "lantai": 1,
-      "nama": "Lobi (contoh)",
-      "tipe": "persimpangan",
-      "x": 6.0,
-      "y": 8.0
-    },
-    {
-      "id": "K10-1-R101",
-      "gedung": "K10",
-      "lantai": 1,
-      "nama": "Ruang 101 (contoh)",
-      "tipe": "ruangan",
-      "x": 6.0,
       "y": 0.0,
-      "kapasitas": 30
+      "catatan": "Titik bersama untuk semua gedung; posisi di peta tidak berskala"
     },
     {
-      "id": "K10-1-TG",
+      "id": "K10-1-AL",
       "gedung": "K10",
       "lantai": 1,
-      "nama": "Kaki Tangga",
-      "tipe": "persimpangan",
-      "x": 12.0,
-      "y": 8.0
+      "nama": "Area Luar K10",
+      "tipe": "area_terbuka",
+      "x": -8.35,
+      "y": 0.0,
+      "catatan": "Titik tepat sebelum ramp / masuk area gedung K10. ESTIMASI posisi"
     },
     {
-      "id": "K10-1-R102",
+      "id": "K10-1-TGU",
       "gedung": "K10",
       "lantai": 1,
-      "nama": "Ruang 102 (contoh)",
-      "tipe": "ruangan",
-      "x": 18.0,
-      "y": 8.0,
-      "kapasitas": 30
-    },
-    {
-      "id": "K10-2-TG",
-      "gedung": "K10",
-      "lantai": 2,
-      "nama": "Puncak Tangga",
+      "nama": "Tangga Utara",
       "tipe": "persimpangan",
-      "x": 12.0,
-      "y": 8.0
+      "x": -2.9,
+      "y": 0.0
     },
     {
-      "id": "K10-2-R201",
+      "id": "K10-1-PMU",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Pintu Utara K10 Lt 1",
+      "tipe": "pintu_masuk",
+      "x": 0.55,
+      "y": 0.0,
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-1-R01",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.01 Ruang Bimbingan Konseling",
+      "tipe": "ruangan",
+      "x": 8.1,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.01",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D01",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.01",
+      "tipe": "titik_pintu",
+      "x": 8.1,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R06",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.06 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 10.42,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.06",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D02",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.06",
+      "tipe": "titik_pintu",
+      "x": 10.42,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R02",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.02 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 13.0,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.02",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D03",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.02",
+      "tipe": "titik_pintu",
+      "x": 13.0,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R07",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.07 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 15.87,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.07",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D04",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.07",
+      "tipe": "titik_pintu",
+      "x": 15.87,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R03",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.03 Ruang Perkuliahan DG",
+      "tipe": "ruangan",
+      "x": 19.02,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.03",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D05",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.03",
+      "tipe": "titik_pintu",
+      "x": 19.02,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R08",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.08 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 21.42,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.08",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D06",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.08",
+      "tipe": "titik_pintu",
+      "x": 21.42,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R04",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.04 Ruang Perkuliahan DG",
+      "tipe": "ruangan",
+      "x": 23.73,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.04",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D07",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.04",
+      "tipe": "titik_pintu",
+      "x": 23.73,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R09",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.09 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 26.14,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.09",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D08",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.09",
+      "tipe": "titik_pintu",
+      "x": 26.14,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R05",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.05 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 28.54,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.01.05",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D09",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.05",
+      "tipe": "titik_pintu",
+      "x": 28.54,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-R10",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "K10.01.10 Ruang Dosen Desain Grafis",
+      "tipe": "ruangan",
+      "x": 30.02,
+      "y": -1.0,
+      "kode": "K10.01.10",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K10-1-D10",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "depan K10.01.10",
+      "tipe": "titik_pintu",
+      "x": 30.02,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-TGS",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Tangga Selatan",
+      "tipe": "persimpangan",
+      "x": 34.0,
+      "y": 0.0
+    },
+    {
+      "id": "K10-1-PMS",
+      "gedung": "K10",
+      "lantai": 1,
+      "nama": "Pintu Selatan K10 Lt 1",
+      "tipe": "pintu_tanpa_ramp",
+      "x": 37.5,
+      "y": 0.0,
+      "catatan": "BELUM DIMODELKAN: dari luar dicapai lewat tangga kecil (belum ada penghubung luar)"
+    },
+    {
+      "id": "K10-2-TGU",
       "gedung": "K10",
       "lantai": 2,
-      "nama": "Ruang 201 (contoh)",
+      "nama": "Tangga Utara",
+      "tipe": "persimpangan",
+      "x": -2.9,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-PMU",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "Pintu Utara K10 Lt 2",
+      "tipe": "pintu_tanpa_ramp",
+      "x": 0.55,
+      "y": 0.0,
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-R01",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.01 Ruang Konseling",
       "tipe": "ruangan",
-      "x": 22.0,
-      "y": 8.0,
-      "kapasitas": 30
+      "x": 3.45,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.01",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D01",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.01",
+      "tipe": "titik_pintu",
+      "x": 3.45,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R09",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.09 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 6.63,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.09",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D02",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.09",
+      "tipe": "titik_pintu",
+      "x": 6.63,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R02",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.02 Ruang Labkom",
+      "tipe": "ruangan",
+      "x": 10.35,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.02",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D03",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.02",
+      "tipe": "titik_pintu",
+      "x": 10.35,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R08",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.08 Ruang Podcast",
+      "tipe": "ruangan",
+      "x": 13.59,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.08",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D04",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.08",
+      "tipe": "titik_pintu",
+      "x": 13.59,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R03",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.03 Ruang Labkom",
+      "tipe": "ruangan",
+      "x": 17.25,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.03",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D05",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.03",
+      "tipe": "titik_pintu",
+      "x": 17.25,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R07",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.07 Ruang Labkom",
+      "tipe": "ruangan",
+      "x": 20.54,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.07",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D06",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.07",
+      "tipe": "titik_pintu",
+      "x": 20.54,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R04",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.04 Ruang Labkom",
+      "tipe": "ruangan",
+      "x": 24.09,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.04",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D07",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.04",
+      "tipe": "titik_pintu",
+      "x": 24.09,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R06",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.06 Ruang Perkuliahan MI",
+      "tipe": "ruangan",
+      "x": 27.64,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.06",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D08",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.06",
+      "tipe": "titik_pintu",
+      "x": 27.64,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-R05",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "K10.02.05 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 30.98,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K10.02.05",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "id": "K10-2-D09",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "depan K10.02.05",
+      "tipe": "titik_pintu",
+      "x": 30.98,
+      "y": 0.0
+    },
+    {
+      "id": "K10-2-TGS",
+      "gedung": "K10",
+      "lantai": 2,
+      "nama": "Tangga Selatan",
+      "tipe": "persimpangan",
+      "x": 34.0,
+      "y": 0.0
+    },
+    {
+      "id": "K10-3-TGU",
+      "gedung": "K10",
+      "lantai": 3,
+      "nama": "Tangga Utara",
+      "tipe": "persimpangan",
+      "x": -2.9,
+      "y": 0.0
+    },
+    {
+      "id": "K10-3-PMU",
+      "gedung": "K10",
+      "lantai": 3,
+      "nama": "Pintu Utara K10 Lt 3",
+      "tipe": "ruang_terbatas",
+      "x": 0.55,
+      "y": 0.0
     },
     {
       "id": "K10-3-AREA",
@@ -97,98 +539,1206 @@
       "lantai": 3,
       "nama": "Area Lantai 3",
       "tipe": "ruang_terbatas",
-      "x": 12.0,
-      "y": 8.0,
-      "catatan": "tidak boleh diakses sembarangan"
-    },
-    {
-      "id": "K02-1-PM",
-      "gedung": "K02",
-      "lantai": 1,
-      "nama": "Pintu Masuk K02",
-      "tipe": "pintu_masuk",
-      "x": 0.0,
+      "x": 17.23,
       "y": 0.0
     },
     {
-      "id": "K02-1-R101",
+      "id": "K10-3-TGS",
+      "gedung": "K10",
+      "lantai": 3,
+      "nama": "Tangga Selatan",
+      "tipe": "persimpangan",
+      "x": 34.0,
+      "y": 0.0
+    },
+    {
+      "id": "K10-3-PMS",
+      "gedung": "K10",
+      "lantai": 3,
+      "nama": "Pintu Selatan K10 Lt 3",
+      "tipe": "ruang_terbatas",
+      "x": 37.5,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-AL",
       "gedung": "K02",
       "lantai": 1,
-      "nama": "Ruang 101 K02 (contoh)",
-      "tipe": "ruangan",
-      "x": 12.0,
+      "nama": "Area Luar K02",
+      "tipe": "area_terbuka",
+      "x": -5.5,
+      "y": 9.0,
+      "catatan": "Titik tepat sebelum ramp / masuk area gedung K02. ESTIMASI posisi"
+    },
+    {
+      "id": "K02-1-B1",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "awal selasar K02",
+      "tipe": "titik_pintu",
+      "x": -2.5,
+      "y": 9.0
+    },
+    {
+      "id": "K02-1-B2",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "ujung selasar K02",
+      "tipe": "titik_pintu",
+      "x": -2.5,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-PG",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Pintu Masuk Gedung K02",
+      "tipe": "pintu_masuk",
+      "x": 0.0,
       "y": 0.0,
-      "kapasitas": 30
+      "catatan": "Jalur dari luar menuju pintu ini berupa ramp"
+    },
+    {
+      "id": "K02-1-TGT",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Tangga Timur",
+      "tipe": "persimpangan",
+      "x": 4.2,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-PT",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Pintu Timur K02 Lt 1",
+      "tipe": "pintu_masuk",
+      "x": 8.4,
+      "y": 0.0,
+      "catatan": "Bebas anak tangga"
+    },
+    {
+      "id": "K02-1-PB",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Pintu Barat K02 Lt 1",
+      "tipe": "pintu_masuk",
+      "x": 40.3,
+      "y": 0.0,
+      "catatan": "Bebas anak tangga; membuka ke luar, ada ramp kecil. BELUM DIMODELKAN: jalur ke luar"
+    },
+    {
+      "id": "K02-1-TGB",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "Tangga Barat",
+      "tipe": "persimpangan",
+      "x": 44.7,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-TGT",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "Tangga Timur",
+      "tipe": "persimpangan",
+      "x": 4.2,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-PT",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "Pintu Timur K02 Lt 2",
+      "tipe": "pintu_tanpa_ramp",
+      "x": 8.4,
+      "y": 0.0,
+      "catatan": "Tidak bisa dilewati kursi roda; membuka ke selasar menuju tangga"
+    },
+    {
+      "id": "K02-2-PB",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "Pintu Barat K02 Lt 2",
+      "tipe": "pintu_tanpa_ramp",
+      "x": 40.3,
+      "y": 0.0,
+      "catatan": "Tidak bisa dilewati kursi roda; membuka ke selasar menuju tangga"
+    },
+    {
+      "id": "K02-2-TGB",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "Tangga Barat",
+      "tipe": "persimpangan",
+      "x": 44.7,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-R01",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.01 Gudang",
+      "tipe": "ruangan",
+      "x": 13.3,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.01"
+    },
+    {
+      "id": "K02-1-D01",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "depan K2.01.01",
+      "tipe": "titik_pintu",
+      "x": 13.3,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-R02",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.02 Ruang Kepala Laboratorium",
+      "tipe": "ruangan",
+      "x": 18.2,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.02"
+    },
+    {
+      "id": "K02-1-R06",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.06 Laboratorium Listrik",
+      "tipe": "ruangan",
+      "x": 18.2,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.06"
+    },
+    {
+      "id": "K02-1-D02",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "depan K2.01.02 dan K2.01.06",
+      "tipe": "titik_pintu",
+      "x": 18.2,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-R03",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.03 Ruang Kuliah Manajemen Informatika",
+      "tipe": "ruangan",
+      "x": 20.9,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.03"
+    },
+    {
+      "id": "K02-1-R07",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.07 Ruang Kuliah Transportasi",
+      "tipe": "ruangan",
+      "x": 20.9,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.07"
+    },
+    {
+      "id": "K02-1-D03",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "depan K2.01.03 dan K2.01.07",
+      "tipe": "titik_pintu",
+      "x": 20.9,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-R04",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.04 Ruang Kuliah Manajemen Informatika",
+      "tipe": "ruangan",
+      "x": 33.3,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.04"
+    },
+    {
+      "id": "K02-1-R08",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.08 Ruang Kuliah Transportasi",
+      "tipe": "ruangan",
+      "x": 33.3,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.08"
+    },
+    {
+      "id": "K02-1-D04",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "depan K2.01.04 dan K2.01.08",
+      "tipe": "titik_pintu",
+      "x": 33.3,
+      "y": 0.0
+    },
+    {
+      "id": "K02-1-R05",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.05 Ruang Dosen Manajemen Informatika",
+      "tipe": "ruangan",
+      "x": 35.9,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.05"
+    },
+    {
+      "id": "K02-1-R09",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "K2.01.09 Ruang Kuliah Transportasi",
+      "tipe": "ruangan",
+      "x": 35.9,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.01.09"
+    },
+    {
+      "id": "K02-1-D05",
+      "gedung": "K02",
+      "lantai": 1,
+      "nama": "depan K2.01.05 dan K2.01.09",
+      "tipe": "titik_pintu",
+      "x": 35.9,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R06",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.06 Ruang Kuliah Tata Busana",
+      "tipe": "ruangan",
+      "x": 13.49,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.06",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D01",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.06",
+      "tipe": "titik_pintu",
+      "x": 13.49,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R01",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.01 Gudang",
+      "tipe": "ruangan",
+      "x": 17.14,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.01",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D02",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.01",
+      "tipe": "titik_pintu",
+      "x": 17.14,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R02",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.02 Ruang Dosen",
+      "tipe": "ruangan",
+      "x": 21.13,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.02",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D03",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.02",
+      "tipe": "titik_pintu",
+      "x": 21.13,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R03",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.03 Ruang Perkuliahan",
+      "tipe": "ruangan",
+      "x": 24.5,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.03",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D04",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.03",
+      "tipe": "titik_pintu",
+      "x": 24.5,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R07",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.07 Ruang Kuliah Tata Busana",
+      "tipe": "ruangan",
+      "x": 27.67,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.07",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D05",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.07",
+      "tipe": "titik_pintu",
+      "x": 27.67,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R08",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.08 Ruang Kuliah Tata Busana",
+      "tipe": "ruangan",
+      "x": 31.48,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.08",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-R04",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.04 Ruang Kuliah Tata Boga",
+      "tipe": "ruangan",
+      "x": 31.48,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.04",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D06",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.08 dan K2.02.04",
+      "tipe": "titik_pintu",
+      "x": 31.48,
+      "y": 0.0
+    },
+    {
+      "id": "K02-2-R09",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.09 Ruang Kuliah Teknik Rekayasa Otomotif",
+      "tipe": "ruangan",
+      "x": 36.19,
+      "y": -1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.09",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-R05",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "K2.02.05 Ruang Kuliah Tata Boga",
+      "tipe": "ruangan",
+      "x": 36.19,
+      "y": 1.0,
+      "kapasitas": 35,
+      "kode": "K2.02.05",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "id": "K02-2-D07",
+      "gedung": "K02",
+      "lantai": 2,
+      "nama": "depan K2.02.09 dan K2.02.05",
+      "tipe": "titik_pintu",
+      "x": 36.19,
+      "y": 0.0
     }
   ],
   "sisi": [
     {
-      "asal": "K10-1-PM",
-      "tujuan": "K10-1-LB",
-      "jarak_m": 6.0,
+      "asal": "K10-1-TGU",
+      "tujuan": "K10-1-PMU",
+      "jarak_m": 2.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K10-1-D01",
+      "tujuan": "K10-1-R01",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-PMU",
+      "tujuan": "K10-1-D01",
+      "jarak_m": 6.1,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D02",
+      "tujuan": "K10-1-R06",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D01",
+      "tujuan": "K10-1-D02",
+      "jarak_m": 2.32,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D03",
+      "tujuan": "K10-1-R02",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D02",
+      "tujuan": "K10-1-D03",
+      "jarak_m": 2.58,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D04",
+      "tujuan": "K10-1-R07",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D03",
+      "tujuan": "K10-1-D04",
+      "jarak_m": 2.87,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D05",
+      "tujuan": "K10-1-R03",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D04",
+      "tujuan": "K10-1-D05",
+      "jarak_m": 3.15,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D06",
+      "tujuan": "K10-1-R08",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D05",
+      "tujuan": "K10-1-D06",
+      "jarak_m": 2.4,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D07",
+      "tujuan": "K10-1-R04",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D06",
+      "tujuan": "K10-1-D07",
+      "jarak_m": 2.31,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D08",
+      "tujuan": "K10-1-R09",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D07",
+      "tujuan": "K10-1-D08",
+      "jarak_m": 2.41,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D09",
+      "tujuan": "K10-1-R05",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D08",
+      "tujuan": "K10-1-D09",
+      "jarak_m": 2.4,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D10",
+      "tujuan": "K10-1-R10",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-1-D09",
+      "tujuan": "K10-1-D10",
+      "jarak_m": 1.48,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-D10",
+      "tujuan": "K10-1-TGS",
+      "jarak_m": 4.44,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K10-1-TGS",
+      "tujuan": "K10-1-PMS",
+      "jarak_m": 2.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K10-2-TGU",
+      "tujuan": "K10-2-PMU",
+      "jarak_m": 2.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K10-2-D01",
+      "tujuan": "K10-2-R01",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-PMU",
+      "tujuan": "K10-2-D01",
+      "jarak_m": 1.45,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi"
+    },
+    {
+      "asal": "K10-2-D02",
+      "tujuan": "K10-2-R09",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D01",
+      "tujuan": "K10-2-D02",
+      "jarak_m": 3.18,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D03",
+      "tujuan": "K10-2-R02",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D02",
+      "tujuan": "K10-2-D03",
+      "jarak_m": 3.72,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D04",
+      "tujuan": "K10-2-R08",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D03",
+      "tujuan": "K10-2-D04",
+      "jarak_m": 3.24,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D05",
+      "tujuan": "K10-2-R03",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D04",
+      "tujuan": "K10-2-D05",
+      "jarak_m": 3.66,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D06",
+      "tujuan": "K10-2-R07",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D05",
+      "tujuan": "K10-2-D06",
+      "jarak_m": 3.29,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D07",
+      "tujuan": "K10-2-R04",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D06",
+      "tujuan": "K10-2-D07",
+      "jarak_m": 3.56,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D08",
+      "tujuan": "K10-2-R06",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D07",
+      "tujuan": "K10-2-D08",
+      "jarak_m": 3.55,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D09",
+      "tujuan": "K10-2-R05",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K10-2-D08",
+      "tujuan": "K10-2-D09",
+      "jarak_m": 3.34,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-2-D09",
+      "tujuan": "K10-2-TGS",
+      "jarak_m": 3.48,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-1-AL",
+      "tujuan": "K10-1-TGU",
+      "jarak_m": 4.0,
       "tipe": "ramp",
       "kondisi": "baik",
-      "kemiringan": 5.0,
-      "catatan": "ramp akses masuk (contoh)"
+      "catatan": "ESTIMASI panjang; kemiringan belum diukur"
     },
     {
-      "asal": "K10-1-LB",
-      "tujuan": "K10-1-R101",
-      "jarak_m": 8.0,
+      "asal": "K10-3-TGU",
+      "tujuan": "K10-3-PMU",
+      "jarak_m": 2.0,
       "tipe": "lorong",
       "kondisi": "baik"
     },
     {
-      "asal": "K10-1-LB",
-      "tujuan": "K10-1-TG",
-      "jarak_m": 6.0,
-      "tipe": "lorong",
-      "kondisi": "baik"
-    },
-    {
-      "asal": "K10-1-TG",
-      "tujuan": "K10-1-R102",
-      "jarak_m": 6.0,
-      "tipe": "lorong",
-      "kondisi": "baik"
-    },
-    {
-      "asal": "K10-1-TG",
-      "tujuan": "K10-2-TG",
-      "jarak_m": 5.0,
-      "tipe": "tangga",
-      "kondisi": "baik",
-      "jumlah_anak_tangga": 12
-    },
-    {
-      "asal": "K10-2-TG",
-      "tujuan": "K10-2-R201",
-      "jarak_m": 10.0,
-      "tipe": "lorong",
-      "kondisi": "baik"
-    },
-    {
-      "asal": "K10-2-TG",
+      "asal": "K10-3-PMU",
       "tujuan": "K10-3-AREA",
+      "jarak_m": 15.23,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-3-AREA",
+      "tujuan": "K10-3-TGS",
+      "jarak_m": 17.23,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-3-TGS",
+      "tujuan": "K10-3-PMS",
+      "jarak_m": 2.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K10-1-TGU",
+      "tujuan": "K10-2-TGU",
       "jarak_m": 5.0,
       "tipe": "tangga",
       "kondisi": "baik",
-      "jumlah_anak_tangga": 12
+      "catatan": "ESTIMASI, belum diukur"
     },
     {
-      "asal": "K10-1-PM",
-      "tujuan": "K02-1-PM",
-      "jarak_m": 40.0,
+      "asal": "K10-2-TGU",
+      "tujuan": "K10-3-TGU",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI, belum diukur"
+    },
+    {
+      "asal": "K10-1-TGS",
+      "tujuan": "K10-2-TGS",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI, belum diukur"
+    },
+    {
+      "asal": "K10-2-TGS",
+      "tujuan": "K10-3-TGS",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI, belum diukur"
+    },
+    {
+      "asal": "K02-1-AL",
+      "tujuan": "K02-1-B1",
+      "jarak_m": 3.0,
+      "tipe": "ramp",
+      "kondisi": "baik",
+      "catatan": "Ramp awal setelah area luar. ESTIMASI panjang; kemiringan belum diukur"
+    },
+    {
+      "asal": "K02-1-B1",
+      "tujuan": "K02-1-B2",
+      "jarak_m": 9.0,
+      "tipe": "selasar",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI panjang selasar"
+    },
+    {
+      "asal": "K02-1-B2",
+      "tujuan": "K02-1-PG",
+      "jarak_m": 2.5,
+      "tipe": "ramp",
+      "kondisi": "baik",
+      "catatan": "Ramp kecil tepat sebelum pintu masuk. ESTIMASI panjang; kemiringan belum diukur"
+    },
+    {
+      "asal": "K02-1-PG",
+      "tujuan": "K02-1-TGT",
+      "jarak_m": 3.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K02-1-TGT",
+      "tujuan": "K02-1-PT",
+      "jarak_m": 3.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K02-1-PB",
+      "tujuan": "K02-1-TGB",
+      "jarak_m": 3.0,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K02-2-TGT",
+      "tujuan": "K02-2-PT",
+      "jarak_m": 3.0,
+      "tipe": "selasar",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K02-2-PB",
+      "tujuan": "K02-2-TGB",
+      "jarak_m": 3.0,
+      "tipe": "selasar",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI"
+    },
+    {
+      "asal": "K02-1-D01",
+      "tujuan": "K02-1-R01",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-PT",
+      "tujuan": "K02-1-D01",
+      "jarak_m": 3.62,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-1-D02",
+      "tujuan": "K02-1-R02",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D02",
+      "tujuan": "K02-1-R06",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D01",
+      "tujuan": "K02-1-D02",
+      "jarak_m": 3.62,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-1-D03",
+      "tujuan": "K02-1-R03",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D03",
+      "tujuan": "K02-1-R07",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D02",
+      "tujuan": "K02-1-D03",
+      "jarak_m": 1.3,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-1-D04",
+      "tujuan": "K02-1-R04",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D04",
+      "tujuan": "K02-1-R08",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D03",
+      "tujuan": "K02-1-D04",
+      "jarak_m": 13.24,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-1-D05",
+      "tujuan": "K02-1-R05",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D05",
+      "tujuan": "K02-1-R09",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-1-D04",
+      "tujuan": "K02-1-D05",
+      "jarak_m": 1.21,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-1-D05",
+      "tujuan": "K02-1-PB",
+      "jarak_m": 3.0,
+      "tipe": "lorong",
+      "kondisi": "baik"
+    },
+    {
+      "asal": "K02-2-D01",
+      "tujuan": "K02-2-R06",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-PT",
+      "tujuan": "K02-2-D01",
+      "jarak_m": 4.15,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D02",
+      "tujuan": "K02-2-R01",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D01",
+      "tujuan": "K02-2-D02",
+      "jarak_m": 2.97,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D03",
+      "tujuan": "K02-2-R02",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D02",
+      "tujuan": "K02-2-D03",
+      "jarak_m": 3.25,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D04",
+      "tujuan": "K02-2-R03",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D03",
+      "tujuan": "K02-2-D04",
+      "jarak_m": 2.75,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D05",
+      "tujuan": "K02-2-R07",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D04",
+      "tujuan": "K02-2-D05",
+      "jarak_m": 2.58,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D06",
+      "tujuan": "K02-2-R08",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D06",
+      "tujuan": "K02-2-R04",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D05",
+      "tujuan": "K02-2-D06",
+      "jarak_m": 3.1,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D07",
+      "tujuan": "K02-2-R09",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D07",
+      "tujuan": "K02-2-R05",
+      "jarak_m": 0.5,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)"
+    },
+    {
+      "asal": "K02-2-D06",
+      "tujuan": "K02-2-D07",
+      "jarak_m": 3.84,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-2-D07",
+      "tujuan": "K02-2-PB",
+      "jarak_m": 3.35,
+      "tipe": "lorong",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI posisi dari sketsa"
+    },
+    {
+      "asal": "K02-1-TGT",
+      "tujuan": "K02-2-TGT",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI, belum diukur"
+    },
+    {
+      "asal": "K02-1-TGB",
+      "tujuan": "K02-2-TGB",
+      "jarak_m": 5.0,
+      "tipe": "tangga",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI, belum diukur"
+    },
+    {
+      "asal": "LUAR-1-HUB",
+      "tujuan": "K10-1-AL",
+      "jarak_m": 20.0,
       "tipe": "jalur_luar",
       "kondisi": "baik",
-      "catatan": "asumsi 40 m (area setara lapangan futsal)"
+      "catatan": "ESTIMASI SEMENTARA 20 m: Area Luar ke Area Luar K10 (sebelum ramp) belum diukur"
     },
     {
-      "asal": "K02-1-PM",
-      "tujuan": "K02-1-R101",
-      "jarak_m": 12.0,
-      "tipe": "lorong",
-      "kondisi": "baik"
+      "asal": "LUAR-1-HUB",
+      "tujuan": "K02-1-AL",
+      "jarak_m": 20.0,
+      "tipe": "jalur_luar",
+      "kondisi": "baik",
+      "catatan": "ESTIMASI SEMENTARA 20 m: Area Luar ke Area Luar K02 (sebelum ramp) belum diukur"
     }
   ]
 }

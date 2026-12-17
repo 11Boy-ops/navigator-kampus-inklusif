@@ -1,0 +1,43 @@
+﻿id,gedung,lantai,nama,tipe,kapasitas,x_m,y_m,kode,catatan
+K02-1-AL,K02,1,Area Luar K02,area_terbuka,,-5.50,9,,Titik tepat sebelum ramp / masuk area gedung K02. ESTIMASI posisi
+K02-1-B1,K02,1,awal selasar K02,titik_pintu,,-2.50,9,,
+K02-1-B2,K02,1,ujung selasar K02,titik_pintu,,-2.50,0,,
+K02-1-PG,K02,1,Pintu Masuk Gedung K02,pintu_masuk,,0.00,0,,Jalur dari luar menuju pintu ini berupa ramp
+K02-1-TGT,K02,1,Tangga Timur,persimpangan,,4.20,0,,
+K02-1-PT,K02,1,Pintu Timur K02 Lt 1,pintu_masuk,,8.40,0,,Bebas anak tangga
+K02-1-PB,K02,1,Pintu Barat K02 Lt 1,pintu_masuk,,40.30,0,,"Bebas anak tangga; membuka ke luar, ada ramp kecil. BELUM DIMODELKAN: jalur ke luar"
+K02-1-TGB,K02,1,Tangga Barat,persimpangan,,44.70,0,,
+K02-2-TGT,K02,2,Tangga Timur,persimpangan,,4.20,0,,
+K02-2-PT,K02,2,Pintu Timur K02 Lt 2,pintu_tanpa_ramp,,8.40,0,,Tidak bisa dilewati kursi roda; membuka ke selasar menuju tangga
+K02-2-PB,K02,2,Pintu Barat K02 Lt 2,pintu_tanpa_ramp,,40.30,0,,Tidak bisa dilewati kursi roda; membuka ke selasar menuju tangga
+K02-2-TGB,K02,2,Tangga Barat,persimpangan,,44.70,0,,
+K02-1-R01,K02,1,K2.01.01 Gudang,ruangan,35,13.30,1,K2.01.01,
+K02-1-D01,K02,1,depan K2.01.01,titik_pintu,,13.30,0,,
+K02-1-R02,K02,1,K2.01.02 Ruang Kepala Laboratorium,ruangan,35,18.20,1,K2.01.02,
+K02-1-R06,K02,1,K2.01.06 Laboratorium Listrik,ruangan,35,18.20,-1,K2.01.06,
+K02-1-D02,K02,1,depan K2.01.02 dan K2.01.06,titik_pintu,,18.20,0,,
+K02-1-R03,K02,1,K2.01.03 Ruang Kuliah Manajemen Informatika,ruangan,35,20.90,1,K2.01.03,
+K02-1-R07,K02,1,K2.01.07 Ruang Kuliah Transportasi,ruangan,35,20.90,-1,K2.01.07,
+K02-1-D03,K02,1,depan K2.01.03 dan K2.01.07,titik_pintu,,20.90,0,,
+K02-1-R04,K02,1,K2.01.04 Ruang Kuliah Manajemen Informatika,ruangan,35,33.30,1,K2.01.04,
+K02-1-R08,K02,1,K2.01.08 Ruang Kuliah Transportasi,ruangan,35,33.30,-1,K2.01.08,
+K02-1-D04,K02,1,depan K2.01.04 dan K2.01.08,titik_pintu,,33.30,0,,
+K02-1-R05,K02,1,K2.01.05 Ruang Dosen Manajemen Informatika,ruangan,35,35.90,1,K2.01.05,
+K02-1-R09,K02,1,K2.01.09 Ruang Kuliah Transportasi,ruangan,35,35.90,-1,K2.01.09,
+K02-1-D05,K02,1,depan K2.01.05 dan K2.01.09,titik_pintu,,35.90,0,,
+K02-2-R06,K02,2,K2.02.06 Ruang Kuliah Tata Busana,ruangan,35,13.49,-1,K2.02.06,ESTIMASI posisi dari sketsa
+K02-2-D01,K02,2,depan K2.02.06,titik_pintu,,13.49,0,,
+K02-2-R01,K02,2,K2.02.01 Gudang,ruangan,35,17.14,1,K2.02.01,ESTIMASI posisi dari sketsa
+K02-2-D02,K02,2,depan K2.02.01,titik_pintu,,17.14,0,,
+K02-2-R02,K02,2,K2.02.02 Ruang Dosen,ruangan,35,21.13,1,K2.02.02,ESTIMASI posisi dari sketsa
+K02-2-D03,K02,2,depan K2.02.02,titik_pintu,,21.13,0,,
+K02-2-R03,K02,2,K2.02.03 Ruang Perkuliahan,ruangan,35,24.50,1,K2.02.03,ESTIMASI posisi dari sketsa
+K02-2-D04,K02,2,depan K2.02.03,titik_pintu,,24.50,0,,
+K02-2-R07,K02,2,K2.02.07 Ruang Kuliah Tata Busana,ruangan,35,27.67,-1,K2.02.07,ESTIMASI posisi dari sketsa
+K02-2-D05,K02,2,depan K2.02.07,titik_pintu,,27.67,0,,
+K02-2-R08,K02,2,K2.02.08 Ruang Kuliah Tata Busana,ruangan,35,31.48,-1,K2.02.08,ESTIMASI posisi dari sketsa
+K02-2-R04,K02,2,K2.02.04 Ruang Kuliah Tata Boga,ruangan,35,31.48,1,K2.02.04,ESTIMASI posisi dari sketsa
+K02-2-D06,K02,2,depan K2.02.08 dan K2.02.04,titik_pintu,,31.48,0,,
+K02-2-R09,K02,2,K2.02.09 Ruang Kuliah Teknik Rekayasa Otomotif,ruangan,35,36.19,-1,K2.02.09,ESTIMASI posisi dari sketsa
+K02-2-R05,K02,2,K2.02.05 Ruang Kuliah Tata Boga,ruangan,35,36.19,1,K2.02.05,ESTIMASI posisi dari sketsa
+K02-2-D07,K02,2,depan K2.02.09 dan K2.02.05,titik_pintu,,36.19,0,,

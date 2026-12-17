@@ -1,0 +1,43 @@
+﻿asal,tujuan,jarak_m,tipe,jumlah_anak_tangga,kemiringan,hambatan,catatan
+K02-1-AL,K02-1-B1,3.00,ramp,,,,Ramp awal setelah area luar. ESTIMASI panjang; kemiringan belum diukur
+K02-1-B1,K02-1-B2,9.00,selasar,,,,ESTIMASI panjang selasar
+K02-1-B2,K02-1-PG,2.50,ramp,,,,Ramp kecil tepat sebelum pintu masuk. ESTIMASI panjang; kemiringan belum diukur
+K02-1-PG,K02-1-TGT,3.00,lorong,,,,ESTIMASI
+K02-1-TGT,K02-1-PT,3.00,lorong,,,,ESTIMASI
+K02-1-PB,K02-1-TGB,3.00,lorong,,,,ESTIMASI
+K02-2-TGT,K02-2-PT,3.00,selasar,,,,ESTIMASI
+K02-2-PB,K02-2-TGB,3.00,selasar,,,,ESTIMASI
+K02-1-D01,K02-1-R01,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-PT,K02-1-D01,3.62,lorong,,,,
+K02-1-D02,K02-1-R02,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D02,K02-1-R06,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D01,K02-1-D02,3.62,lorong,,,,
+K02-1-D03,K02-1-R03,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D03,K02-1-R07,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D02,K02-1-D03,1.30,lorong,,,,
+K02-1-D04,K02-1-R04,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D04,K02-1-R08,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D03,K02-1-D04,13.24,lorong,,,,
+K02-1-D05,K02-1-R05,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D05,K02-1-R09,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-1-D04,K02-1-D05,1.21,lorong,,,,
+K02-1-D05,K02-1-PB,3.00,lorong,,,,
+K02-2-D01,K02-2-R06,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-PT,K02-2-D01,4.15,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D02,K02-2-R01,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D01,K02-2-D02,2.97,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D03,K02-2-R02,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D02,K02-2-D03,3.25,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D04,K02-2-R03,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D03,K02-2-D04,2.75,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D05,K02-2-R07,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D04,K02-2-D05,2.58,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D06,K02-2-R08,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D06,K02-2-R04,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D05,K02-2-D06,3.10,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D07,K02-2-R09,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D07,K02-2-R05,0.50,lorong,,,,ESTIMASI jarak masuk pintu; ruangan langsung di sisi lorong utama (tanpa lorong penghubung)
+K02-2-D06,K02-2-D07,3.84,lorong,,,,ESTIMASI posisi dari sketsa
+K02-2-D07,K02-2-PB,3.35,lorong,,,,ESTIMASI posisi dari sketsa
+K02-1-TGT,K02-2-TGT,5.00,tangga,,,,"ESTIMASI, belum diukur"
+K02-1-TGB,K02-2-TGB,5.00,tangga,,,,"ESTIMASI, belum diukur"

@@ -3,6 +3,7 @@
   python denah_tools.py bangun   -> gedung.csv + simpul.csv + sisi.csv => denah.json + denah_preview.html, lalu diperiksa
   python denah_tools.py gambar   -> denah.json => denah_preview.html
   python denah_tools.py cek      -> memeriksa denah.json yang sudah ada
+  Tambahkan nama folder untuk memakai data lain, mis.: python data/denah_tools.py bangun data/draf_k10
 
 Hanya memakai library bawaan Python. File CSV boleh berpemisah koma atau titik koma
 (Excel berbahasa Indonesia biasanya memakai titik koma dan koma desimal; keduanya dikenali).
@@ -12,9 +13,9 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 DIR = Path(__file__).parent
-TIPE_SIMPUL = {"ruangan", "persimpangan", "pintu_masuk", "area_terbuka", "ruang_terbatas"}
-TIPE_SISI = {"lorong", "tangga", "ramp", "jalur_luar"}
-WARNA_SIMPUL = {"ruangan": "#7F77DD", "persimpangan": "#888780", "pintu_masuk": "#1D9E75",
+TIPE_SIMPUL = {"ruangan", "persimpangan", "titik_pintu", "pintu_masuk", "pintu_tanpa_ramp", "area_terbuka", "ruang_terbatas"}
+TIPE_SISI = {"lorong", "selasar", "tangga", "ramp", "jalur_luar"}
+WARNA_SIMPUL = {"ruangan": "#7F77DD", "persimpangan": "#888780", "titik_pintu": "#B4B2A9", "pintu_masuk": "#1D9E75", "pintu_tanpa_ramp": "#BA7517",
                 "area_terbuka": "#639922", "ruang_terbatas": "#E24B4A"}
 
 
@@ -90,6 +91,7 @@ def bangun():
             d = {"id": r["id"], "gedung": r["gedung"], "lantai": lantai, "nama": r["nama"], "tipe": r["tipe"], "x": x, "y": y}
             kapasitas = _ambil_angka(r, "kapasitas", "simpul.csv", int, galat, peringatan)
             if kapasitas is not None: d["kapasitas"] = kapasitas
+            if r.get("kode"): d["kode"] = r["kode"]
             if r.get("catatan"): d["catatan"] = r["catatan"]
             simpul.append(d)
     if _kolom_lengkap("sisi.csv", baris_sisi, WAJIB_SISI, galat):
@@ -151,11 +153,11 @@ def cek(data):
         A, T = sp[a], sp[t]
         sama_g, sama_l = A["gedung"] == T["gedung"], A["lantai"] == T["lantai"]
         if e["tipe"] == "tangga" and not (sama_g and not sama_l): galat.append(f"Tangga harus menghubungkan lantai berbeda di gedung yang sama: {label}")
-        if e["tipe"] in ("lorong", "ramp") and not (sama_g and sama_l): galat.append(f"{e['tipe'].capitalize()} harus di gedung dan lantai yang sama: {label}")
+        if e["tipe"] in ("lorong", "selasar", "ramp") and not (sama_g and sama_l): galat.append(f"{e['tipe'].capitalize()} harus di gedung dan lantai yang sama: {label}")
         if e["tipe"] == "jalur_luar" and sama_g: galat.append(f"Jalur luar harus menghubungkan dua gedung berbeda: {label}")
         if e["tipe"] == "tangga" and not e.get("jumlah_anak_tangga"): peringatan.append(f"Jumlah anak tangga belum diisi: {label}")
         if e["tipe"] == "ramp" and e.get("kemiringan") is None: peringatan.append(f"Kemiringan ramp belum diisi: {label}")
-        if e["tipe"] in ("lorong", "ramp") and e.get("jarak_m"):
+        if e["tipe"] in ("lorong", "selasar", "ramp") and e.get("jarak_m"):
             d, janggal = selisih_koordinat(A, T, e["jarak_m"])
             if janggal:
                 peringatan.append(f"Koordinat tidak cocok dengan jarak pada {label}: koordinat {d:.1f} m, jarak_m {e['jarak_m']:g} m (periksa x_m/y_m atau jarak_m)")
@@ -166,7 +168,10 @@ def cek(data):
         semua = jangkau(mulai, adj, sp, lambda tipe, s: True)
         for i in sp:
             if i not in semua: peringatan.append(f"Terputus dari jaringan (belum tersambung ke simpul lain): {i}")
-        kr = jangkau(mulai, adj, sp, lambda tipe, s: tipe != "tangga" and s["tipe"] != "ruang_terbatas")
+        pintu = [i for i, s in sp.items() if s["tipe"] == "pintu_masuk"] or [mulai]
+        kr = set()                                  # terjangkau tanpa tangga dari salah satu pintu masuk
+        for p in pintu:
+            kr |= jangkau(p, adj, sp, lambda tipe, s: tipe != "tangga" and s["tipe"] not in ("ruang_terbatas", "pintu_tanpa_ramp"))
         tak = [s["nama"] + f" ({i})" for i, s in sp.items() if s["tipe"] == "ruangan" and i not in kr]
         return galat, peringatan, tak
     return galat, peringatan, []
@@ -207,7 +212,7 @@ def gambar(data):
             ada_a, ada_t = (A["gedung"], A["lantai"]) == (g, l), (T["gedung"], T["lantai"]) == (g, l)
             if ada_a and ada_t and None not in (A.get("x"), A.get("y"), T.get("x"), T.get("y")):
                 x1, y1 = P(A["x"], A["y"]); x2, y2 = P(T["x"], T["y"])
-                d, janggal = selisih_koordinat(A, T, e.get("jarak_m") or 0) if e["tipe"] in ("lorong", "ramp") else (None, False)
+                d, janggal = selisih_koordinat(A, T, e.get("jarak_m") or 0) if e["tipe"] in ("lorong", "selasar", "ramp") else (None, False)
                 warna = "#E24B4A" if janggal else ("#1D9E75" if e["tipe"] == "ramp" else "#888780")
                 putus = ' stroke-dasharray="7 4"' if e["tipe"] == "ramp" else ""
                 o.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{warna}" stroke-width="{3 if janggal else 2.2}"{putus}/>')
@@ -218,6 +223,9 @@ def gambar(data):
                 catatan[dalam["id"]].append(f'-> {luar["id"]} ({e["tipe"]}, {e.get("jarak_m", 0):g} m)')
         for s in daftar:
             px, py = P(s["x"], s["y"])
+            if s["tipe"] == "titik_pintu":                      # titik kecil tanpa label
+                o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{WARNA_SIMPUL[s["tipe"]]}"/>')
+                continue
             o.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="{WARNA_SIMPUL.get(s["tipe"], "#555")}" stroke="#222" stroke-width="1"/>')
             o.append(f'<text x="{px+10:.1f}" y="{py-6:.1f}" font-size="12" font-weight="bold" fill="#222">{html.escape(s["nama"])}</text>')
             o.append(f'<text x="{px+10:.1f}" y="{py+7:.1f}" font-size="10" fill="#666">{html.escape(s["id"])} ({s["x"]:g}, {s["y"]:g})</text>')
@@ -248,6 +256,8 @@ def laporkan(data):
 
 if __name__ == "__main__":
     perintah = sys.argv[1] if len(sys.argv) > 1 else "cek"
+    if len(sys.argv) > 2:                                   # folder data lain, mis. data/draf_k10
+        DIR = Path(sys.argv[2])
     if perintah == "bangun":
         data, galat_baca, peringatan_baca = bangun()
         for p in peringatan_baca: print("PERINGATAN :", p)
